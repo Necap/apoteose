@@ -616,6 +616,9 @@ footer li a:hover { color: #fff; }
     .cards { grid-template-columns: 1fr; }
     .card-grande, .card-largo { grid-column: auto; }
     .card { min-height: 320px; }
+    .card-grande h3, .card-content h3 { font-size: 1.5rem; }
+    .card-content { padding: 20px; }
+    .section-header, .eventos-header { flex-wrap: wrap; }
 
     .evento-item { grid-template-columns: 1fr 30px; gap: 12px; }
     .evento-data { grid-column: 1 / -1; }
