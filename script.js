@@ -148,7 +148,7 @@ if (modal && formMembro) {
 // Cole aqui o link da planilha publicada como CSV
 // (Arquivo > Compartilhar > Publicar na Web > aba Eventos > CSV).
 // Enquanto estiver vazio, o site mostra os eventos escritos no HTML.
-const PLANILHA_EVENTOS = '';
+const PLANILHA_EVENTOS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQBaLCDfuWVQ0e1w3e2-V-8R5tPCk4FW1bn-cSkoSdYAlW6JUZSNoJH7jeojonRnVTsZjac9Gsvd-1w/pub?gid=835919397&single=true&output=csv';
 
 function lerCSV(texto) {
     const linhas = [];
