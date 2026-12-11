@@ -4,9 +4,9 @@
 :root {
     --papel: #FFFFFF;
     --tinta: #000000;
-    --magenta: #C8246B;
-    --ouro: #E2A72E;
-    --noite: #1B2350;
+    --magenta: #000000;
+    --ouro: #FFFFFF;
+    --noite: #000000;
     --cinza: #333333;
     --serif: 'Abril Fatface', Georgia, serif;
 }
@@ -92,7 +92,7 @@ nav a:hover::after { width: 100%; }
 .btn-login { background: transparent; border: 2px solid var(--tinta); color: var(--tinta); }
 .btn-member { background: var(--magenta); border: 2px solid var(--magenta); color: #fff; }
 .btn-login:hover, .btn-member:hover { transform: translateY(-3px); }
-.btn-member:hover { background: #a91c59; }
+.btn-member:hover { background: #333333; }
 
 .menu-mobile { display: none; font-size: 30px; cursor: pointer; padding: 4px 8px; }
 
@@ -126,8 +126,8 @@ nav a:hover::after { width: 100%; }
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(90deg, rgba(16, 12, 30, 0.88) 0%, rgba(16, 12, 30, 0.55) 45%, rgba(16, 12, 30, 0) 75%),
-        linear-gradient(0deg, rgba(16, 12, 30, 0.6) 0%, rgba(16, 12, 30, 0) 40%);
+        linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0) 75%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%);
 }
 
 .hero-text {
@@ -191,7 +191,7 @@ nav a:hover::after { width: 100%; }
     cursor: pointer;
 }
 
-.slider-dots button.active { background: var(--ouro); }
+.slider-dots button.active { background: #fff; }
 
 /* ---------- Faixa em movimento ---------- */
 .faixa {
@@ -277,7 +277,7 @@ nav a:hover::after { width: 100%; }
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgba(16, 12, 30, 0.9) 0%, rgba(16, 12, 30, 0) 60%);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 60%);
 }
 
 .card:hover img { transform: scale(1.05); }
@@ -381,7 +381,7 @@ nav a:hover::after { width: 100%; }
 
 /* ---------- Labcast ---------- */
 .podcast {
-    background: var(--ouro);
+    background: #F0F0F0;
     padding: 80px 5% 0;
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -461,7 +461,7 @@ nav a:hover::after { width: 100%; }
 }
 
 .newsletter-form-clean { cursor: text; }
-.newsletter-form-clean:focus-within { box-shadow: 0 0 0 3px rgba(200, 36, 107, 0.3); }
+.newsletter-form-clean:focus-within { box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2); }
 
 .btn-newsletter-round {
     width: 48px;
@@ -484,7 +484,7 @@ footer {
     display: grid;
     grid-template-columns: 0.8fr 1fr 1fr 1.3fr;
     gap: 40px;
-    border-top: 8px solid var(--magenta);
+    border-top: 1px solid #333;
 }
 
 .footer-logo { width: 170px; height: 170px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
@@ -512,7 +512,7 @@ footer li a:hover { color: #fff; }
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(16, 12, 30, 0.7);
+    background: rgba(0, 0, 0, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -620,7 +620,7 @@ footer li a:hover { color: #fff; }
 
     .hero { height: 82vh; min-height: 520px; }
     .hero-text { justify-content: flex-end; padding-bottom: 80px; }
-    .slider::after { background: linear-gradient(0deg, rgba(16, 12, 30, 0.92) 0%, rgba(16, 12, 30, 0.35) 70%); }
+    .slider::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 70%); }
 
     .faixa span { font-size: 22px; }
 
