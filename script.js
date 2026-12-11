@@ -143,3 +143,95 @@ if (modal && formMembro) {
         }
     });
 }
+
+// ===== Próximos eventos lidos da planilha do Google =====
+// Cole aqui o link da planilha publicada como CSV
+// (Arquivo > Compartilhar > Publicar na Web > aba Eventos > CSV).
+// Enquanto estiver vazio, o site mostra os eventos escritos no HTML.
+const PLANILHA_EVENTOS = '';
+
+function lerCSV(texto) {
+    const linhas = [];
+    let linha = [], campo = '', aspas = false;
+    for (let i = 0; i < texto.length; i++) {
+        const c = texto[i];
+        if (aspas) {
+            if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+            else if (c === '"') aspas = false;
+            else campo += c;
+        } else if (c === '"') aspas = true;
+        else if (c === ',') { linha.push(campo); campo = ''; }
+        else if (c === '\n' || c === '\r') {
+            if (c === '\r' && texto[i + 1] === '\n') i++;
+            linha.push(campo); linhas.push(linha); linha = []; campo = '';
+        } else campo += c;
+    }
+    if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
+    return linhas;
+}
+
+const MESES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+
+function eventosDaPlanilha(texto) {
+    const [cab, ...linhas] = lerCSV(texto.trim());
+    const col = nome => cab.findIndex(c => c.trim().toLowerCase() === nome);
+    const idx = { data: col('data'), tipo: col('tipo'), titulo: col('titulo'), local: col('local'), horario: col('horario'), link: col('link') };
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    return linhas
+        .map(l => {
+            const m = (l[idx.data] || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+            if (!m) return null;
+            const quando = new Date(+m[3], +m[2] - 1, +m[1]);
+            const pega = k => (idx[k] >= 0 ? (l[idx[k]] || '').trim() : '');
+            return { quando, tipo: pega('tipo'), titulo: pega('titulo'), local: pega('local'), horario: pega('horario'), link: pega('link') };
+        })
+        .filter(e => e && e.titulo && e.quando >= hoje)
+        .sort((a, b) => a.quando - b.quando)
+        .slice(0, 3);
+}
+
+function montarEvento(e) {
+    const a = document.createElement('a');
+    a.className = 'evento-item';
+    if (/^https?:\/\//.test(e.link)) { a.href = e.link; a.target = '_blank'; }
+    else a.href = '#eventos';
+
+    const data = document.createElement('div');
+    data.className = 'evento-data';
+    const dia = document.createElement('span'); dia.className = 'dia';
+    dia.textContent = String(e.quando.getDate()).padStart(2, '0');
+    const mes = document.createElement('span'); mes.className = 'mes';
+    mes.textContent = MESES[e.quando.getMonth()];
+    data.append(dia, mes);
+
+    const info = document.createElement('div');
+    info.className = 'evento-info';
+    const h3 = document.createElement('h3'); h3.textContent = e.tipo;
+    const t = document.createElement('p'); t.className = 'titulo-evento'; t.textContent = e.titulo;
+    const d = document.createElement('p'); d.className = 'detalhes-evento';
+    d.textContent = [e.local, e.horario].filter(Boolean).join(' • ');
+    info.append(h3, t, d);
+
+    const seta = document.createElement('div');
+    seta.className = 'evento-seta'; seta.textContent = '→';
+
+    a.append(data, info, seta);
+    return a;
+}
+
+const listaEventos = document.querySelector('.lista-eventos');
+if (PLANILHA_EVENTOS && listaEventos) {
+    fetch(PLANILHA_EVENTOS)
+        .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+        .then(texto => {
+            const eventos = eventosDaPlanilha(texto);
+            listaEventos.replaceChildren(...eventos.map(montarEvento));
+            if (!eventos.length) {
+                const p = document.createElement('p');
+                p.className = 'sem-eventos';
+                p.textContent = 'Novos eventos serão anunciados em breve.';
+                listaEventos.append(p);
+            }
+        })
+        .catch(() => { /* mantém os eventos do HTML */ });
+}

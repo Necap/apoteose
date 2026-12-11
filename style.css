@@ -630,3 +630,5 @@ footer li a:hover { color: #fff; }
     .slide, .card img { transition: none; }
     .faixa-trilho { animation: none; }
 }
+
+.sem-eventos { padding: 32px 0; color: var(--cinza); font-size: 1.1rem; }
