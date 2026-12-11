@@ -74,20 +74,17 @@ if (slider) {
 }
 
 // ===== Envio de formulários =====
-// Quando o serviço de cadastro for escolhido, preencha aqui o endereço de envio.
-const CONFIG = {
-    newsletter: '',  // endereço que recebe os e-mails da newsletter
-    membro: ''       // endereço que recebe as inscrições de membros
-};
+// Endereço do Apps Script que grava os cadastros na planilha "Cadastros Apoteose".
+// Enquanto estiver vazio, os formulários mostram que o envio está sendo configurado.
+const CADASTROS_URL = '';
 
-async function enviar(destino, dados) {
-    if (!destino) throw new Error('nao-configurado');
-    const r = await fetch(destino, {
-        method: 'POST',
-        body: dados,
-        headers: { 'Accept': 'application/json' }
-    });
-    if (!r.ok) throw new Error('falha');
+async function enviar(tipo, dados) {
+    if (!CADASTROS_URL) throw new Error('nao-configurado');
+    const corpo = new URLSearchParams(dados);
+    corpo.append('tipo', tipo);
+    // O Google não devolve resposta legível para outro site (modo no-cors):
+    // se a requisição sair sem erro de rede, consideramos enviada.
+    await fetch(CADASTROS_URL, { method: 'POST', mode: 'no-cors', body: corpo });
 }
 
 function mensagemErro(e) {
@@ -107,10 +104,10 @@ if (form) {
     form.addEventListener('submit', async e => {
         e.preventDefault();
         const dados = new FormData();
-        dados.append('email', form.querySelector('input').value);
+        dados.append('email', form.querySelector('input').value.trim());
         status.textContent = 'Enviando...';
         try {
-            await enviar(CONFIG.newsletter, dados);
+            await enviar('newsletter', dados);
             status.textContent = 'Obrigado! Seu e-mail foi registrado.';
             form.reset();
         } catch (err) {
@@ -135,7 +132,7 @@ if (modal && formMembro) {
         e.preventDefault();
         status.textContent = 'Enviando...';
         try {
-            await enviar(CONFIG.membro, new FormData(formMembro));
+            await enviar('membro', new FormData(formMembro));
             status.textContent = 'Inscrição enviada! Entraremos em contato.';
             formMembro.reset();
         } catch (err) {
