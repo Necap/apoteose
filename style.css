@@ -1,0 +1,937 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px; 
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body{
+    background:#ffffff;
+    color:#111;
+    overflow-x: hidden; 
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 7%;
+    background:white;
+    position: relative;
+    z-index: 100;
+}
+
+.logo img{
+    height:60px;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    color:#111;
+    font-weight:500;
+    text-decoration:none;
+}
+
+.hero{
+    padding:60px 7%;
+    display:grid;
+    grid-template-columns:1fr 1.5fr;
+    gap:50px;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:4rem;
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap: wrap;
+}
+
+.btn,
+.btn-outline{
+    padding:14px 24px;
+    border-radius:30px;
+    text-decoration:none;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    display:inline-block;
+}
+
+.btn{
+    background:black;
+    color:white;
+    border:none;
+}
+
+.btn-outline{
+    border:1px solid black;
+    color:black;
+}
+
+.btn:hover,
+.btn-outline:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.slider{
+    position:relative;
+    height:500px;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:.7s;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.ver-todos{
+    position:relative;
+    text-decoration:none;
+    color:#111;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.ver-todos::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-3px;
+    width:0;
+    height:2px;
+    background:#111;
+    transition:.3s;
+}
+
+.ver-todos:hover::after{
+    width:100%;
+}
+
+.destaques{
+    padding:80px 7%;
+}
+
+.cards{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.eventos {
+    padding: 60px 7%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.eventos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #111;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.eventos-header h2 {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.ver-agenda {
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.2s;
+}
+
+.ver-agenda:hover {
+    transform: translateY(-2px);
+}
+
+.lista-eventos {
+    display: flex;
+    flex-direction: column;
+}
+
+.evento-item {
+    display: flex;
+    align-items: center;
+    padding: 30px 0;
+    border-bottom: 1px solid #ddd;
+    text-decoration: none;
+    color: #000;
+    transition: background-color 0.2s;
+}
+
+.evento-item:hover .evento-seta {
+    transform: translateX(5px);
+}
+
+.evento-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    text-align: center;
+}
+
+.evento-data .dia {
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.evento-data .mes {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.evento-info {
+    flex: 1;
+    padding: 0 40px; 
+}
+
+.evento-info h3 {
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+.evento-info h3 .destaque {
+    font-weight: bold;
+}
+
+.evento-info .titulo-evento {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+    color: #222;
+}
+
+.evento-info .detalhes-evento {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+.evento-seta {
+    font-size: 24px;
+    color: #666;
+    transition: transform 0.2s;
+    padding-right: 10px;
+}
+
+.podcast-card {
+    background-color: #f5f4f2; 
+    border-radius: 16px;       
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); 
+    padding: 40px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    max-width: 900px;
+    margin: 40px auto; 
+    overflow: visible; 
+}
+
+.podcast-conteudo {
+    flex: 1;
+    max-width: 50%;
+}
+
+.podcast-tag {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.podcast-conteudo h2 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+    color: #000;
+    letter-spacing: -0.5px;
+}
+
+.podcast-conteudo p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #111;
+    margin: 0 0 30px 0;
+}
+
+.btn-ouvir {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px; 
+    background-color: #211D1C; 
+    color: #FFF;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 14px 28px;
+    border-radius: 50px; 
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-ouvir:hover {
+    background-color: #000;
+    transform: scale(1.02);
+}
+
+.btn-ouvir .seta {
+    font-size: 16px;
+}
+
+.podcast-imagem {
+    position: relative;
+    align-self: flex-end; 
+    margin-top: -60px;    
+    margin-bottom: -40px; 
+    margin-right: -20px;  
+}
+
+.podcast-imagem img {
+    width: 380px;         
+    display: block;
+    pointer-events: none; 
+}
+
+.newsletter-sobre {
+    padding: 80px 7%;
+    background-color: #ffffff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+}
+
+.newsletter-sobre h2 {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 0 15px 0;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.newsletter-sobre p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #111;
+    margin: 0 0 25px 0;
+    max-width: 440px;
+}
+
+.newsletter-form-clean {
+    display: flex;
+    align-items: center;
+    background-color: #f5f4f2; 
+    border-radius: 50px;       
+    padding: 6px 6px 6px 20px;
+    max-width: 400px;
+}
+
+.newsletter-form-clean input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+}
+
+.btn-newsletter-round {
+    background-color: #211D1C; 
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;        
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    cursor: pointer;
+    color: #fff;
+    font-size: 18px;
+    transition: background-color 0.2s;
+}
+
+.btn-newsletter-round:hover {
+    background-color: #000;
+}
+
+.link-saiba-mais-clean {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 140px; 
+    text-decoration: none;
+    color: #000;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #000; 
+    transition: padding-left 0.2s ease;
+}
+
+.link-saiba-mais-clean:hover {
+    padding-left: 4px;
+}
+
+#sobre {
+    scroll-margin-top: 40px;
+}
+
+/* REESTRUTURAÇÃO DO FOOTER: Baseado no exemplo de 4 colunas (Logo | Link 1 | Link 2 | Redes) */
+footer {
+    padding: 80px 7%;
+    background: #111;
+    color: white;
+    display: grid;
+    grid-template-columns: 0.8fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Coluna especial para abrigar a logo do site */
+.footer-logo-col {
+    display: flex;
+    align-items: center;
+}
+
+.footer-logo {
+    max-height: 70px;
+    object-fit: contain;
+    /* Se a sua logo original for preta, esse filtro abaixo a deixa 100% branca para o fundo escuro */
+    filter: brightness(0) invert(1); 
+}
+
+.footer-col h3 {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer li {
+    margin-bottom: 14px;
+}
+
+footer li a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+footer li a:hover {
+    color: #fff;
+}
+
+/* Alinhamento dos ícones sociais da direita para simular o layout da foto */
+.footer-right-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-social-list li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff; /* Deixa o texto do insta/email em destaque branco igual o exemplo */
+}
+
+.footer-social-list i {
+    font-size: 20px;
+    min-width: 24px;
+    text-align: center;
+    color: #fff;
+}
+
+.footer-social-list span {
+    font-weight: 500;
+}
+
+.menu-mobile {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+nav ul li a {
+    position: relative;
+    text-decoration: none;
+    color: #111;
+    padding-bottom: 5px;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0; 
+    height: 2px;
+    background-color: #111;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-login {
+    background: #fff;
+    color: #111;
+    border: 1px solid #111;
+    padding: 14px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-member {
+    background: #111;
+    color: #fff;
+    border: 1px solid #111;
+    padding: 14px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover,
+.btn-member:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ==========================================
+   REGRAS ESPECÍFICAS PARA CELULARES (RESPONSIVO)
+   ========================================== */
+@media(max-width: 900px) {
+    header, .hero, .destaques, .eventos, .newsletter-sobre, footer {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+        padding-top: 30px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .slider {
+        height: 300px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .card img {
+        height: 200px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    nav.active {
+        display: block;
+        position: absolute;
+        top: 90px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 5%;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+    }
+
+    nav.active ul {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .btn-login, .btn-member {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .menu-mobile {
+        display: block;
+    }
+
+    .podcast-card {
+        flex-direction: column; 
+        padding: 30px 20px;
+        margin: 20px 5%;
+        text-align: center;
+    }
+
+    .podcast-conteudo {
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .podcast-conteudo h2 {
+        font-size: 26px;
+    }
+
+    .podcast-imagem {
+        margin: 0 auto;
+        align-self: center;
+    }
+
+    .podcast-imagem img {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .newsletter-sobre {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .newsletter-form-clean {
+        max-width: 100%;
+    }
+
+    /* Modificado para empilhar as 4 colunas em lista vertical uniforme e bonita no celular */
+    footer {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: left;
+    }
+
+    .footer-logo-col {
+        justify-content: flex-start;
+    }
+}
+/* ==========================================
+   COMPLEMENTOS: slider, imagens provisórias, newsletter
+   ========================================== */
+.slider-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.slider-dots button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
+
+.slider-dots button.active {
+    background: #fff;
+}
+
+/* Bloco usado enquanto a imagem real não existe na pasta img/ */
+.img-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: #ebe8e3;
+    color: #6b655e;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.slider .img-ph:nth-child(2) { background: #dedad3; }
+.slider .img-ph:nth-child(3) { background: #d2cdc5; }
+
+.card .img-ph { height: 250px; }
+
+.logo .img-ph,
+.footer-logo-col .img-ph {
+    background: none;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #111;
+}
+
+.logo .img-ph { height: 60px; }
+.footer-logo-col .img-ph { color: #fff; filter: none; }
+
+.podcast-imagem .img-ph {
+    width: 320px;
+    height: 260px;
+    border-radius: 12px;
+}
+
+.newsletter-ok {
+    font-weight: 600;
+}
+
+@media(max-width: 900px) {
+    .card .img-ph { height: 200px; }
+    .podcast-imagem .img-ph { width: 100%; max-width: 280px; height: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .slide { transition: none; }
+}
+
+/* Ajustes de largura no celular */
+.hero > * { min-width: 0; }
+.slider { width: 100%; }
+.slide { top: 0; left: 0; }
+
+@media(max-width: 480px) {
+    .logo img, .logo .img-ph { height: 42px; }
+    .btn-login, .btn-member { padding: 9px 12px; font-size: 12px; }
+}
+
+/* Logo oficial (círculo preto): no rodapé, sem o filtro de inverter cor */
+.footer-logo {
+    filter: none;
+    max-height: none;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+/* Tipografia de destaque (títulos) */
+.hero h1,
+.section-header h2,
+.eventos-header h2,
+.podcast-conteudo h2,
+.newsletter-sobre h2,
+.evento-data .dia {
+    font-family: 'Abril Fatface', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.hero h1 { font-size: 4.4rem; line-height: 1.02; }
+.section-header h2 { font-size: 2.2rem; }
+.eventos-header h2 { font-size: 2rem; }
+.podcast-conteudo h2 { font-size: 40px; }
+.newsletter-sobre h2 { font-size: 24px; }
+.evento-data .dia { font-size: 40px; }
+
+@media(max-width: 900px) {
+    .hero h1 { font-size: 2.8rem; }
+    .podcast-conteudo h2 { font-size: 30px; }
+}
+
+/* Créditos das fotos no rodapé */
+.creditos-fotos {
+    grid-column: 1 / -1;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #888;
+}
+
+.creditos-fotos a {
+    color: #bbb;
+    text-decoration: underline;
+}
+
+/* Janela "Seja Membro" */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal[hidden] { display: none; }
+
+.modal-caixa {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-caixa h2 {
+    font-family: 'Abril Fatface', Georgia, serif;
+    font-weight: 400;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.modal-caixa > p {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.modal-fechar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+}
+
+.form-membro label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.form-membro input,
+.form-membro select,
+.form-membro textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #f5f4f2;
+}
+
+.form-membro .btn {
+    width: 100%;
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+.form-status,
+.newsletter-ok {
+    font-size: 14px;
+    margin-top: 12px;
+}
