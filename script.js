@@ -122,7 +122,8 @@ const formMembro = document.getElementById('formMembro');
 if (modal && formMembro) {
     const abrir = () => { modal.hidden = false; modal.querySelector('input').focus(); };
     const fechar = () => { modal.hidden = true; };
-    document.querySelectorAll('.btn-member').forEach(b => b.addEventListener('click', abrir));
+    // Enquanto não há área de membros, o Entrar também abre a inscrição.
+    document.querySelectorAll('.btn-member, .btn-login').forEach(b => b.addEventListener('click', abrir));
     modal.querySelector('.modal-fechar').addEventListener('click', fechar);
     modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
