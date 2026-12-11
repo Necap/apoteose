@@ -649,3 +649,7 @@ footer li a:hover { color: #fff; }
 }
 
 .sem-eventos { padding: 32px 0; color: var(--cinza); font-size: 1.1rem; }
+
+/* Fotos em preto, branco e cinza */
+.slide,
+.card img { filter: grayscale(1) contrast(1.05); }
