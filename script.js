@@ -101,6 +101,11 @@ if (form) {
     status.setAttribute('aria-live', 'polite');
     form.after(status);
 
+    // Um clique em qualquer parte da caixa arredondada coloca o cursor no campo.
+    form.addEventListener('click', e => {
+        if (e.target === form) form.querySelector('input').focus();
+    });
+
     form.addEventListener('submit', async e => {
         e.preventDefault();
         const dados = new FormData();
