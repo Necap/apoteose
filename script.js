@@ -76,7 +76,7 @@ if (slider) {
 // ===== Envio de formulários =====
 // Endereço do Apps Script que grava os cadastros na planilha "Cadastros Apoteose".
 // Enquanto estiver vazio, os formulários mostram que o envio está sendo configurado.
-const CADASTROS_URL = '';
+const CADASTROS_URL = 'https://script.google.com/macros/s/AKfycbyOfEtJnuMCPIwUMEtOsjQoLHeQHgLpS8ju4Cfpb_3R2IEuJb4pzhV6pn8S5e5N2bHW/exec';
 
 async function enviar(tipo, dados) {
     if (!CADASTROS_URL) throw new Error('nao-configurado');
