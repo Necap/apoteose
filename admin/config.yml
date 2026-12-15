@@ -177,6 +177,7 @@ singletons:
       - { name: newsletter_texto, label: Texto da newsletter, widget: text }
       - { name: instagram, label: Instagram (sem @), widget: string }
       - { name: email, label: E-mail de contato, widget: string }
+      - { name: creditos_intro, label: Frase antes dos créditos, widget: string, required: false, hint: "Ex.: Fotos: Wikimedia Commons." }
       - name: creditos
         label: Créditos das fotos
         label_singular: crédito
@@ -185,4 +186,4 @@ singletons:
         fields:
           - { name: autor, label: Autor ou fonte, widget: string }
           - { name: licenca, label: Licença, widget: string, required: false, hint: "Ex.: CC BY 4.0, Acervo do núcleo, Cedida pelo autor" }
-          - { name: link, label: Link da fonte, widget: string, required: false }
+          - { name: link, label: Link da fonte (opcional), widget: string, required: false }

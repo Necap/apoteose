@@ -231,7 +231,7 @@ function montarRodape(c) {
     const creditos = document.querySelector('.creditos-fotos');
     const lista = (c.creditos || []).filter(x => x.autor);
     if (creditos && lista.length) {
-        creditos.replaceChildren('Fotos: ');
+        creditos.replaceChildren((c.creditos_intro || 'Fotos:') + ' ');
         lista.forEach((cr, i) => {
             const nome = cr.link ? elemento('a', '', cr.autor) : document.createTextNode(cr.autor);
             if (cr.link) definirLink(nome, cr.link);
