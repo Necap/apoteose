@@ -134,6 +134,7 @@ singletons:
         label_singular: evento
         widget: list
         summary: "{{data}} · {{titulo}}"
+        required: false
         hint: "O site mostra os 3 próximos eventos em ordem de data e esconde os que já passaram. Eventos da planilha do Google continuam aparecendo junto."
         fields:
           - { name: data, label: Data, widget: datetime, type: date, format: DD/MM/YYYY }
@@ -160,7 +161,8 @@ singletons:
         widget: list
         add_to_top: true
         summary: "{{titulo}}"
-        hint: "Os episódios aparecem na ordem da lista. Novos entram no topo."
+        required: false
+        hint: "Opcional. Os episódios aparecem na ordem da lista. Novos entram no topo."
         fields:
           - { name: titulo, label: Título do episódio, widget: string }
           - { name: descricao, label: Descrição curta, widget: text, required: false }

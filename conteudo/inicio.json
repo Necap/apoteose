@@ -8,16 +8,16 @@
   "botao2_link": "#pesquisa",
   "fotos": [
     {
-      "imagem": "/img/foto-alegoria-portela.jpg",
-      "descricao": "Carro alegórico com escultura de águia no desfile da Sapucaí"
+      "imagem": "/img/foto-arquibancada-noite.jpg",
+      "descricao": "Público nas arquibancadas do Sambódromo durante um desfile noturno"
     },
     {
       "imagem": "/img/foto-ala-desfile.jpg",
-      "descricao": "Ala de componentes com fantasias verdes e douradas no desfile de 2006"
+      "descricao": "Ala de componentes com fantasias verdes e douradas"
     },
     {
-      "imagem": "/img/foto-desfile-sambodromo.jpg",
-      "descricao": "Desfile de escola de samba no Sambódromo"
+      "imagem": "/img/foto-ritmistas.jpg",
+      "descricao": "Ritmistas tocando caixas na Sapucaí, com as arquibancadas lotadas ao fundo"
     }
   ],
   "faixa": [

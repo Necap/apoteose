@@ -5,5 +5,11 @@
   "botao_texto": "Ouvir agora",
   "botao_link": "",
   "imagem": "/img/microfone.svg",
-  "episodios": []
+  "episodios": [
+    {
+      "titulo": "Carnaval como pensamento sobre o Brasil",
+      "descricao": "Uma investigação profunda sobre como a memória negra, a juventude e a força do território transformam o Carnaval no coração cívico da nossa cultura.",
+      "audio": "/midia/carnaval-como-pensamento-sobre-o-brasil.mp3"
+    }
+  ]
 }
