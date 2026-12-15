@@ -1,0 +1,43 @@
+{
+  "newsletter_titulo": "Receba *novidades*",
+  "newsletter_texto": "Assine nossa newsletter e fique por dentro das pesquisas, eventos e conteúdos.",
+  "instagram": "apoteose.ufrj",
+  "email": "nucleoapoteose@gmail.com",
+  "creditos": [
+    {
+      "autor": "Fernando Frazão/Agência Brasil",
+      "licenca": "CC BY 3.0 BR",
+      "link": "https://commons.wikimedia.org/wiki/File:Desfile_Portela_2014_(906185).jpg"
+    },
+    {
+      "autor": "Mark Scott Johnson",
+      "licenca": "CC BY 2.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Desfile_de_escola_de_samba_2006_(IMG_2461).jpg"
+    },
+    {
+      "autor": "E. Dantas",
+      "licenca": "CC BY 2.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Carnival_parade_at_the_Sambodrome,_Rio_de_Janeiro,_Brazil,_South_America_(E._Dantas.).jpg"
+    },
+    {
+      "autor": "Eugênio H. Silva",
+      "licenca": "CC BY-SA 2.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Desfile_da_Escola_de_Samba_Salgueiro_(1954).jpg"
+    },
+    {
+      "autor": "Henrique Boney",
+      "licenca": "CC BY-SA 3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Barrac%C3%A3o_da_Escola_de_Samba_de_S%C3%A3o_Paulo,_Unidos_de_S%C3%A3o_Lucas.jpg"
+    },
+    {
+      "autor": "Maksuel Martins/Governo do Amapá",
+      "licenca": "CC BY 3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:20230121_Festival_de_Samba_Enredo_e_Bateria_1.jpg"
+    },
+    {
+      "autor": "Donatas Dabravolskas",
+      "licenca": "CC BY-SA 4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Grande_Arco_do_Sambodromo_-_Rio_de_Janeiro_-_20230918152900.JPG"
+    }
+  ]
+}

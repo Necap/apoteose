@@ -1,0 +1,188 @@
+# Painel de edição do site do Apoteose (Sveltia CMS).
+# Cada alteração salva no painel vira um commit no GitHub e o site é
+# republicado sozinho pelo GitHub Pages em 1 a 2 minutos.
+
+backend:
+  name: github
+  repo: necap/apoteose
+  branch: main
+  # Para entrar com o botão "Entrar com GitHub", publique o autenticador
+  # gratuito (https://github.com/sveltia/sveltia-cms-auth) no Cloudflare
+  # Workers e cole o endereço dele abaixo, tirando o # do começo da linha.
+  # Enquanto isso, entre pelo botão "Entrar Usando Token de Acesso".
+  # base_url: https://sveltia-cms-auth.SEU-SUBDOMINIO.workers.dev
+  commit_messages:
+    create: "Painel: cria {{collection}} “{{slug}}”"
+    update: "Painel: atualiza {{collection}} “{{slug}}”"
+    delete: "Painel: apaga {{collection}} “{{slug}}”"
+    uploadMedia: "Painel: envia arquivo “{{path}}”"
+    deleteMedia: "Painel: apaga arquivo “{{path}}”"
+
+app_title: Painel do site Apoteose
+site_url: https://necap.github.io/apoteose/
+logo_url: https://necap.github.io/apoteose/img/logo.svg
+
+# Fotos enviadas ficam na pasta img/. Áudios e vídeos ficam em midia/.
+media_folder: /img
+public_folder: /img
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400 # 25 MB
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+
+singletons:
+  - name: inicio
+    label: Capa (topo do site)
+    icon: home
+    file: conteudo/inicio.json
+    fields:
+      - { name: chamada, label: Frase pequena acima do título, widget: string, required: false }
+      - name: titulo
+        label: Título grande
+        widget: text
+        hint: "Cada linha vira uma linha do título. Coloque *asteriscos* em volta das palavras que devem aparecer em itálico."
+      - { name: texto, label: Texto abaixo do título, widget: text, required: false }
+      - { name: botao1_texto, label: Botão 1 (texto), widget: string, required: false }
+      - { name: botao1_link, label: Botão 1 (link), widget: string, required: false, hint: "Endereço completo (https://...) ou uma seção do site: #sobre, #publicacoes, #eventos, #labcast." }
+      - { name: botao2_texto, label: Botão 2 (texto), widget: string, required: false }
+      - { name: botao2_link, label: Botão 2 (link), widget: string, required: false }
+      - name: fotos
+        label: Fotos que se alternam no fundo
+        label_singular: foto
+        widget: list
+        summary: "{{descricao}}"
+        thumbnail: imagem
+        min: 1
+        fields:
+          - { name: imagem, label: Foto, widget: image, hint: "Use fotos na horizontal. Lembre de dar o crédito no Rodapé." }
+          - { name: descricao, label: Descrição da foto (para leitores de tela), widget: string }
+      - name: faixa
+        label: Palavras da faixa em movimento
+        label_singular: palavra
+        widget: list
+        field: { name: palavra, label: Palavra, widget: string }
+
+  - name: destaques
+    label: Em destaque
+    icon: star
+    file: conteudo/destaques.json
+    fields:
+      - { name: titulo, label: Título da seção, widget: string }
+      - name: itens
+        label: Cards
+        label_singular: card
+        widget: list
+        summary: "{{tipo}}: {{titulo}}"
+        thumbnail: imagem
+        hint: "O primeiro card aparece grande. Arraste para mudar a ordem."
+        fields:
+          - name: tipo
+            label: Tipo
+            widget: select
+            options: [Artigo, Notícia, Infográfico, Vídeo, Áudio, Labcast, Galeria, Evento]
+          - { name: titulo, label: Título, widget: string }
+          - { name: resumo, label: Resumo, widget: text, required: false, hint: "Aparece só no card grande (o primeiro)." }
+          - { name: imagem, label: Imagem de capa, widget: image }
+          - { name: descricao_imagem, label: Descrição da imagem (para leitores de tela), widget: string }
+          - name: video
+            label: Vídeo (opcional)
+            widget: file
+            required: false
+            accept: video/*
+            media_folder: /midia
+            public_folder: /midia
+            hint: "Cole o link do YouTube ou do Vimeo (recomendado) ou envie um vídeo curto de até 25 MB. O vídeo abre numa janela ao clicar no card."
+          - name: audio
+            label: Áudio (opcional)
+            widget: file
+            required: false
+            accept: audio/*
+            media_folder: /midia
+            public_folder: /midia
+            hint: "Envie um MP3 de até 25 MB ou cole um link do Spotify ou do SoundCloud. O áudio abre numa janela ao clicar no card."
+          - { name: link, label: Link (opcional), widget: string, required: false, hint: "Para onde o card leva quando não tem vídeo nem áudio, por exemplo o PDF do artigo ou uma matéria." }
+
+  - name: sobre
+    label: Sobre
+    icon: info
+    file: conteudo/sobre.json
+    fields:
+      - { name: chamada, label: Frase pequena, widget: string, required: false }
+      - { name: titulo, label: Título, widget: text, hint: "Coloque *asteriscos* em volta das palavras que devem aparecer em dourado e itálico." }
+      - { name: texto, label: Texto, widget: text }
+      - { name: link_texto, label: Texto do link, widget: string, required: false }
+      - { name: link, label: Link, widget: string, required: false }
+
+  - name: eventos
+    label: Próximos eventos
+    icon: event
+    file: conteudo/eventos.json
+    fields:
+      - { name: titulo, label: Título da seção, widget: string }
+      - name: eventos
+        label: Eventos
+        label_singular: evento
+        widget: list
+        summary: "{{data}} · {{titulo}}"
+        hint: "O site mostra os 3 próximos eventos em ordem de data e esconde os que já passaram. Eventos da planilha do Google continuam aparecendo junto."
+        fields:
+          - { name: data, label: Data, widget: datetime, type: date, format: DD/MM/YYYY }
+          - { name: tipo, label: Tipo, widget: string, hint: "Ex.: Roda de conversa, Seminário, Lançamento" }
+          - { name: titulo, label: Título, widget: string }
+          - { name: local, label: Local, widget: string, required: false, hint: "Ex.: Online, Rio de Janeiro" }
+          - { name: horario, label: Horário, widget: string, required: false, hint: "Ex.: 18h" }
+          - { name: link, label: Link de inscrição ou transmissão, widget: string, required: false }
+
+  - name: labcast
+    label: Labcast (podcast)
+    icon: podcasts
+    file: conteudo/labcast.json
+    fields:
+      - { name: chamada, label: Frase pequena, widget: string, required: false }
+      - { name: titulo, label: Título, widget: string }
+      - { name: texto, label: Texto, widget: text }
+      - { name: botao_texto, label: Botão (texto), widget: string, required: false }
+      - { name: botao_link, label: Botão (link), widget: string, required: false, hint: "Ex.: página do podcast no Spotify." }
+      - { name: imagem, label: Imagem ao lado, widget: image }
+      - name: episodios
+        label: Episódios
+        label_singular: episódio
+        widget: list
+        add_to_top: true
+        summary: "{{titulo}}"
+        hint: "Os episódios aparecem na ordem da lista. Novos entram no topo."
+        fields:
+          - { name: titulo, label: Título do episódio, widget: string }
+          - { name: descricao, label: Descrição curta, widget: text, required: false }
+          - name: audio
+            label: Áudio
+            widget: file
+            accept: audio/*
+            media_folder: /midia
+            public_folder: /midia
+            hint: "Envie um MP3 de até 25 MB ou cole o link do episódio no Spotify, SoundCloud ou YouTube."
+
+  - name: rodape
+    label: Newsletter, contato e créditos
+    icon: mail
+    file: conteudo/rodape.json
+    fields:
+      - { name: newsletter_titulo, label: Título da newsletter, widget: string, hint: "Coloque *asteriscos* em volta da palavra em itálico." }
+      - { name: newsletter_texto, label: Texto da newsletter, widget: text }
+      - { name: instagram, label: Instagram (sem @), widget: string }
+      - { name: email, label: E-mail de contato, widget: string }
+      - name: creditos
+        label: Créditos das fotos
+        label_singular: crédito
+        widget: list
+        summary: "{{autor}} ({{licenca}})"
+        fields:
+          - { name: autor, label: Autor ou fonte, widget: string }
+          - { name: licenca, label: Licença, widget: string, required: false, hint: "Ex.: CC BY 4.0, Acervo do núcleo, Cedida pelo autor" }
+          - { name: link, label: Link da fonte, widget: string, required: false }
