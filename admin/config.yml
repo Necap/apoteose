@@ -156,7 +156,8 @@ singletons:
         widget: list
         add_to_top: true
         summary: "{{titulo}}"
-        hint: "Os episódios aparecem na ordem da lista. Novos entram no topo."
+        required: false
+        hint: "Opcional. Os episódios aparecem na ordem da lista. Novos entram no topo."
         fields:
           - { name: titulo, label: Título do episódio, widget: string }
           - { name: descricao, label: Descrição curta, widget: text, required: false }
