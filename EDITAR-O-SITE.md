@@ -16,14 +16,16 @@ no próprio repositório do GitHub.
 
 Abra **necap.github.io/apoteose/admin/**.
 
-- Se aparecer **Entrar com GitHub**, clique e autorize. Pronto.
-- Se aparecer só **Entrar Usando Token de Acesso**, é porque o login com um clique ainda
-  não foi ativado (veja "Para quem administra", no fim). Nesse caso:
+Clique em **Entrar com GitHub** (*Sign in with GitHub*, se o navegador
+estiver em inglês) e autorize o app **Painel Apoteose NECAP** na primeira vez.
+O navegador lembra o login.
+
+Se o login com GitHub falhar, há uma alternativa: **Entrar Usando Token de
+Acesso** (*Sign In Using Access Token*).
   1. Abra [github.com/settings/tokens/new](https://github.com/settings/tokens/new?scopes=repo&description=Painel%20Apoteose).
-  2. Em *Expiration*, escolha a validade (ex.: 90 dias), deixe marcado **repo**
-     e clique em **Generate token**.
+  2. Em *Expiration*, escolha a validade, deixe marcado **repo**
+     e clique em **Generate token**, no fim da página.
   3. Copie o código que começa com `ghp_` e cole no painel.
-  O navegador lembra o token; só é preciso repetir quando ele vencer.
   Não compartilhe esse código com ninguém.
 
 ## O que dá para editar
@@ -90,9 +92,12 @@ peça a quem administra o repositório, ou edite de novo o campo no painel.
 
 ---
 
-## Para quem administra: ativar o botão "Entrar com GitHub" (grátis, uma vez)
+## Para quem administra: como o botão "Entrar com GitHub" funciona
 
-Sem isso, cada pessoa precisa criar um token de acesso. Com isso, basta um clique.
+Já configurado em 15/12/2026: autenticador no Cloudflare Workers
+(`https://sveltia-cms-auth.mirela-motta-paiva.workers.dev`, conta Cloudflare
+da Mirela) e GitHub App **Painel Apoteose NECAP** na organização Necap.
+Os passos abaixo servem para refazer a configuração, se um dia for preciso.
 
 1. Crie uma conta gratuita na [Cloudflare](https://dash.cloudflare.com/sign-up).
 2. Publique o autenticador pelo botão
@@ -107,8 +112,8 @@ Sem isso, cada pessoa precisa criar um token de acesso. Com isso, basta um cliqu
    adicione `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (marcado como secreto)
    e `ALLOWED_DOMAINS` = `necap.github.io` (e o domínio próprio, quando houver,
    separado por vírgula). Salve e publique.
-5. No arquivo `admin/config.yml`, tire o `#` da linha `base_url`, coloque o
-   endereço do passo 2 e apague a linha `auth_methods: [token]`.
+5. No arquivo `admin/config.yml`, coloque o endereço do passo 2 na linha
+   `base_url`.
 
 O plano gratuito da Cloudflare atende com folga o uso do painel.
 Instruções originais: https://github.com/sveltia/sveltia-cms-auth

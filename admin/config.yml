@@ -6,13 +6,9 @@ backend:
   name: github
   repo: necap/apoteose
   branch: main
-  # Para entrar com o botão "Entrar com GitHub", publique o autenticador
-  # gratuito (https://github.com/sveltia/sveltia-cms-auth) no Cloudflare
-  # Workers e cole o endereço dele abaixo, tirando o # do começo da linha.
-  # Depois, apague a linha auth_methods para o botão voltar a aparecer.
-  # Enquanto isso, só o botão "Entrar Usando Token de Acesso" funciona.
-  # base_url: https://sveltia-cms-auth.SEU-SUBDOMINIO.workers.dev
-  auth_methods: [token]
+  # Login de um clique: autenticador gratuito (sveltia-cms-auth) no
+  # Cloudflare Workers, ligado ao GitHub App "Painel Apoteose NECAP".
+  base_url: https://sveltia-cms-auth.mirela-motta-paiva.workers.dev
   commit_messages:
     create: "Painel: cria {{collection}} “{{slug}}”"
     update: "Painel: atualiza {{collection}} “{{slug}}”"
