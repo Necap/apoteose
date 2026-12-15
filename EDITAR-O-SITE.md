@@ -104,8 +104,8 @@ Sem isso, cada pessoa precisa criar um token de acesso. Com isso, basta um cliqu
    adicione `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (marcado como secreto)
    e `ALLOWED_DOMAINS` = `necap.github.io` (e o domínio próprio, quando houver,
    separado por vírgula). Salve e publique.
-5. No arquivo `admin/config.yml`, tire o `#` da linha `base_url` e coloque o
-   endereço do passo 2.
+5. No arquivo `admin/config.yml`, tire o `#` da linha `base_url`, coloque o
+   endereço do passo 2 e apague a linha `auth_methods: [token]`.
 
 O plano gratuito da Cloudflare atende com folga o uso do painel.
 Instruções originais: https://github.com/sveltia/sveltia-cms-auth
