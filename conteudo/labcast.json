@@ -2,14 +2,14 @@
   "chamada": "Labcast",
   "titulo": "Ouça nosso podcast",
   "texto": "Conversas profundas sobre cultura, sociedade e o carnaval que queremos.",
-  "botao_texto": "",
+  "botao_texto": "Ouvir agora",
   "botao_link": "",
   "imagem": "/img/microfone.svg",
   "episodios": [
     {
       "titulo": "Carnaval como pensamento sobre o Brasil",
       "descricao": "Uma investigação profunda sobre como a memória negra, a juventude e a força do território transformam o Carnaval no coração cívico da nossa cultura.",
-      "audio": "/midia/carnaval-como-pensamento-sobre-o-brasil.mp3"
+      "audio": "https://necap.github.io/apoteose/admin/#/collections/\\_singletons/entries/labcast"
     }
   ]
 }
