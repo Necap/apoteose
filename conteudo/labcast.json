@@ -5,5 +5,11 @@
   "botao_texto": "Ouvir agora",
   "botao_link": "https://open.spotify.com/episode/7DWArex22IdQm1VmRsokhw",
   "imagem": "/img/microfone.svg",
-  "episodios": []
+  "episodios": [
+    {
+      "titulo": "Carnaval como pensamento sobre o Brasil",
+      "descricao": "Teste de áudio.",
+      "audio": "https://notebook.google.com/notebook/3da09e0d-2ac7-4a71-a9a2-481ccc8678f8"
+    }
+  ]
 }
