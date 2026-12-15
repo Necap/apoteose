@@ -51,9 +51,9 @@ Clique em **Adicionar card**, escolha o tipo, escreva o título e envie a
 imagem de capa. Depois escolha o que acontece ao clicar no card:
 
 - **Vídeo:** cole o link do YouTube ou do Vimeo. O vídeo abre numa janela no
-  próprio site. Também dá para enviar um vídeo curto (até 25 MB), mas o
+  próprio site. Também dá para enviar um vídeo curto (até 10 MB), mas o
   YouTube é melhor para vídeos longos.
-- **Áudio:** envie um MP3 (até 25 MB) ou cole um link do Spotify ou do
+- **Áudio:** envie um MP3 (até 10 MB) ou cole um link do Spotify ou do
   SoundCloud. O áudio toca numa janela no próprio site.
 - **Link:** para artigos, PDFs e matérias. Abre em outra aba.
 
@@ -62,7 +62,10 @@ O primeiro card da lista aparece grande. Para mudar a ordem, use o botão
 
 ### Adicionar um episódio do Labcast
 Em **Labcast**, clique em **Adicionar episódio**. O novo entra no topo da
-lista. Envie o MP3 ou cole o link do Spotify, SoundCloud ou YouTube.
+lista. Envie o MP3 (até 10 MB) ou cole o link do Spotify, SoundCloud ou YouTube.
+Áudios do NotebookLM costumam passar desse tamanho e dão o erro
+"NetworkError" ao salvar. Nesse caso, converta para MP3 com qualidade menor
+(64 kbps, mono) ou publique o episódio fora do site e cole o link.
 
 ### Cadastrar um evento
 Em **Próximos eventos**, clique em **Adicionar evento** e preencha data,
