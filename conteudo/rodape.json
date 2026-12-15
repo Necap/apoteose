@@ -1,0 +1,44 @@
+{
+  "newsletter_titulo": "Receba *novidades*",
+  "newsletter_texto": "Assine nossa newsletter e fique por dentro das pesquisas, eventos e conteúdos.",
+  "instagram": "apoteose.ufrj",
+  "email": "nucleoapoteose@gmail.com",
+  "creditos_intro": "Fotos: Wikimedia Commons.",
+  "creditos": [
+    {
+      "autor": "Fernando Frazão/Agência Brasil",
+      "licenca": "CC BY 3.0 BR",
+      "link": ""
+    },
+    {
+      "autor": "Mark Scott Johnson",
+      "licenca": "CC BY 2.0",
+      "link": ""
+    },
+    {
+      "autor": "E. Dantas",
+      "licenca": "CC BY 2.0",
+      "link": ""
+    },
+    {
+      "autor": "Eugênio H. Silva",
+      "licenca": "CC BY-SA 2.0",
+      "link": ""
+    },
+    {
+      "autor": "Henrique Boney",
+      "licenca": "CC BY-SA 3.0",
+      "link": ""
+    },
+    {
+      "autor": "Maksuel Martins/Governo do Amapá",
+      "licenca": "CC BY 3.0",
+      "link": ""
+    },
+    {
+      "autor": "Donatas Dabravolskas",
+      "licenca": "CC BY-SA 4.0",
+      "link": ""
+    }
+  ]
+}

@@ -30,14 +30,303 @@ function placeholder(img) {
     ph.textContent = img.closest('.logo, .footer-logo-col') ? 'APOTEOSE' : img.alt;
     img.replaceWith(ph);
 }
-document.querySelectorAll('img').forEach(img => {
+function vigiarImagem(img) {
     if (img.complete && img.naturalWidth === 0) placeholder(img);
     else img.addEventListener('error', () => placeholder(img));
-});
+}
+document.querySelectorAll('img').forEach(vigiarImagem);
 
-// ===== Slider do hero =====
-const slider = document.querySelector('.slider');
-if (slider) {
+// ===== Conteúdo editável =====
+// Os textos, fotos, vídeos e áudios de cada seção ficam em conteudo/*.json,
+// editados pelo painel em /admin. O HTML guarda uma cópia que só aparece
+// se esses arquivos não carregarem.
+
+// Caminhos salvos pelo painel começam com "/" (ex.: /img/foto.webp).
+// Tirar a barra faz o arquivo ser achado tanto em necap.github.io/apoteose
+// quanto num domínio próprio.
+function caminho(p) {
+    p = (p || '').trim();
+    if (/^(https?:)?\/\//.test(p) || p.startsWith('#') || p.startsWith('mailto:')) return p;
+    return p.replace(/^\/+/, '');
+}
+
+function linkSeguro(p) {
+    const c = caminho(p);
+    return /^(javascript|data|vbscript):/i.test(c) ? '' : c;
+}
+
+function externo(p) { return /^(https?:)?\/\//.test(p); }
+
+// Escreve um texto no elemento: quebras de linha viram <br> e *palavras*
+// entre asteriscos viram itálico. Nenhum HTML digitado é interpretado.
+function escreverTexto(el, texto) {
+    el.replaceChildren();
+    (texto || '').split('\n').forEach((linha, i) => {
+        if (i) el.append(document.createElement('br'));
+        linha.split(/(\*[^*]+\*)/).forEach(parte => {
+            if (/^\*[^*]+\*$/.test(parte)) {
+                const em = document.createElement('em');
+                em.textContent = parte.slice(1, -1);
+                el.append(em);
+            } else if (parte) el.append(parte);
+        });
+    });
+}
+
+function elemento(tag, classe, texto) {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto) el.textContent = texto;
+    return el;
+}
+
+function imagem(src, alt, classe) {
+    const img = elemento('img', classe);
+    img.src = caminho(src);
+    img.alt = alt || '';
+    img.loading = 'lazy';
+    vigiarImagem(img);
+    return img;
+}
+
+function definirLink(a, url) {
+    const u = linkSeguro(url);
+    if (!u) { a.removeAttribute('href'); a.hidden = true; return; }
+    a.hidden = false;
+    a.href = u;
+    if (externo(u)) { a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+}
+
+async function lerConteudo(nome) {
+    const r = await fetch('conteudo/' + nome + '.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(nome);
+    return r.json();
+}
+
+// ----- Capa -----
+function montarCapa(c) {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    const q = s => hero.querySelector(s);
+    if (c.chamada !== undefined) q('.kicker').textContent = c.chamada;
+    if (c.titulo) escreverTexto(q('h1'), c.titulo);
+    if (c.texto !== undefined) q('.hero-text p').textContent = c.texto;
+    const [b1, b2] = hero.querySelectorAll('.buttons a');
+    if (b1) { b1.textContent = c.botao1_texto || ''; definirLink(b1, c.botao1_texto ? c.botao1_link : ''); }
+    if (b2) { b2.textContent = c.botao2_texto || ''; definirLink(b2, c.botao2_texto ? c.botao2_link : ''); }
+
+    const fotos = (c.fotos || []).filter(f => f.imagem);
+    if (fotos.length) {
+        q('.slider').replaceChildren(...fotos.map((f, i) => {
+            const img = imagem(f.imagem, f.descricao, 'slide' + (i === 0 ? ' active' : ''));
+            if (i === 0) img.loading = 'eager';
+            return img;
+        }));
+    }
+
+    const palavras = (c.faixa || []).filter(Boolean);
+    const trilho = document.querySelector('.faixa-trilho');
+    if (trilho && palavras.length) {
+        // A lista vai duas vezes para a animação dar a volta sem emenda.
+        trilho.replaceChildren(...[...palavras, ...palavras].map(p => elemento('span', '', p)));
+    }
+}
+
+// ----- Em destaque -----
+function montarDestaques(c) {
+    const secao = document.querySelector('.destaques');
+    if (!secao) return;
+    if (c.titulo) secao.querySelector('h2').textContent = c.titulo;
+    const itens = (c.itens || []).filter(i => i.titulo);
+    if (!itens.length) return;
+    const lista = secao.querySelector('.cards');
+    lista.replaceChildren(...itens.map((item, i) => {
+        const card = elemento('a', 'card');
+        if (i === 0) card.classList.add('card-grande');
+        if (i === 3 && itens.length === 4) card.classList.add('card-largo');
+
+        if (item.imagem) card.append(imagem(item.imagem, item.descricao_imagem));
+        const conteudo = elemento('div', 'card-content');
+        if (item.tipo) conteudo.append(elemento('span', '', item.tipo));
+        conteudo.append(elemento('h3', '', item.titulo));
+        if (i === 0 && item.resumo) conteudo.append(elemento('p', '', item.resumo));
+
+        const midia = item.video ? { tipo: 'video', url: item.video } : item.audio ? { tipo: 'audio', url: item.audio } : null;
+        if (midia) {
+            card.href = '#';
+            card.setAttribute('role', 'button');
+            card.classList.add('card-midia');
+            const icone = elemento('i', midia.tipo === 'video' ? 'fas fa-play' : 'fas fa-headphones');
+            icone.setAttribute('aria-hidden', 'true');
+            conteudo.querySelector('h3').prepend(icone, ' ');
+            card.addEventListener('click', e => { e.preventDefault(); abrirMidia(midia, item.titulo); });
+        } else {
+            definirLink(card, item.link);
+            card.hidden = false;
+        }
+        card.append(conteudo);
+        return card;
+    }));
+}
+
+// ----- Sobre -----
+function montarSobre(c) {
+    const secao = document.querySelector('.sobre');
+    if (!secao) return;
+    if (c.titulo) escreverTexto(secao.querySelector('h2'), c.titulo);
+    if (c.chamada !== undefined) secao.querySelector('.kicker').textContent = c.chamada;
+    if (c.texto !== undefined) secao.querySelector('p').textContent = c.texto;
+    const a = secao.querySelector('.link-saiba-mais');
+    if (a) {
+        a.firstChild.textContent = (c.link_texto || 'Saiba mais') + ' ';
+        definirLink(a, c.link || '#');
+    }
+}
+
+// ----- Labcast -----
+function montarLabcast(c) {
+    const secao = document.querySelector('.podcast');
+    if (!secao) return;
+    const q = s => secao.querySelector(s);
+    if (c.chamada !== undefined) q('.kicker').textContent = c.chamada;
+    if (c.titulo) q('h2').textContent = c.titulo;
+    if (c.texto !== undefined) q('.podcast-conteudo p').textContent = c.texto;
+    const botao = q('.btn-ouvir');
+    botao.firstChild.textContent = (c.botao_texto || 'Ouvir agora') + ' ';
+    definirLink(botao, c.botao_link || '#');
+    if (c.imagem) q('.podcast-imagem').replaceChildren(imagem(c.imagem, 'Imagem do Labcast'));
+
+    const episodios = (c.episodios || []).filter(e => e.titulo && e.audio);
+    q('.episodios')?.remove();
+    if (!episodios.length) return;
+    const lista = elemento('ol', 'episodios');
+    episodios.forEach(ep => {
+        const li = elemento('li', 'episodio');
+        li.append(elemento('h3', '', ep.titulo));
+        if (ep.descricao) li.append(elemento('p', '', ep.descricao));
+        li.append(tocador({ tipo: 'audio', url: ep.audio }, ep.titulo, true));
+        lista.append(li);
+    });
+    botao.before(lista);
+}
+
+// ----- Newsletter e rodapé -----
+function montarRodape(c) {
+    const news = document.querySelector('.newsletter');
+    if (news) {
+        if (c.newsletter_titulo) escreverTexto(news.querySelector('h2'), c.newsletter_titulo);
+        if (c.newsletter_texto) news.querySelector('p').textContent = c.newsletter_texto;
+    }
+    const [insta, mail] = document.querySelectorAll('.footer-social-list a');
+    if (insta && c.instagram) {
+        const usuario = c.instagram.replace(/^@/, '').trim();
+        insta.href = 'https://instagram.com/' + encodeURIComponent(usuario);
+        insta.querySelector('span').textContent = '@' + usuario;
+    }
+    if (mail && c.email) {
+        mail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(c.email.trim());
+        mail.querySelector('span').textContent = c.email.trim();
+    }
+    const creditos = document.querySelector('.creditos-fotos');
+    const lista = (c.creditos || []).filter(x => x.autor);
+    if (creditos && lista.length) {
+        creditos.replaceChildren((c.creditos_intro || 'Fotos:') + ' ');
+        lista.forEach((cr, i) => {
+            const nome = cr.link ? elemento('a', '', cr.autor) : document.createTextNode(cr.autor);
+            if (cr.link) definirLink(nome, cr.link);
+            creditos.append(nome);
+            if (cr.licenca) creditos.append(' (' + cr.licenca + ')');
+            creditos.append(i === lista.length - 1 ? '.' : '; ');
+        });
+    }
+}
+
+// ===== Vídeos e áudios =====
+// Aceita links do YouTube, Vimeo, Spotify e SoundCloud, ou arquivos enviados pelo painel.
+function enderecoIncorporado(url) {
+    let u;
+    try { u = new URL(url, location.href); } catch { return null; }
+    const host = u.hostname.replace(/^www\.|^m\./, '');
+    if (host === 'youtu.be') return 'https://www.youtube-nocookie.com/embed/' + u.pathname.slice(1).split('/')[0];
+    if (host === 'youtube.com' || host === 'music.youtube.com') {
+        const id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]+)/) || [])[1];
+        if (id) return 'https://www.youtube-nocookie.com/embed/' + id;
+    }
+    if (host === 'vimeo.com') {
+        const id = (u.pathname.match(/^\/(\d+)/) || [])[1];
+        if (id) return 'https://player.vimeo.com/video/' + id;
+    }
+    if (host === 'open.spotify.com') {
+        const m = u.pathname.match(/\/(episode|show|track|playlist|album)\/(\w+)/);
+        if (m) return { src: 'https://open.spotify.com/embed/' + m[1] + '/' + m[2], altura: m[1] === 'episode' || m[1] === 'track' ? 152 : 232 };
+    }
+    if (host === 'soundcloud.com') {
+        return { src: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(u.href) + '&color=%23157A4A', altura: 166 };
+    }
+    return null;
+}
+
+function tocador(midia, titulo, compacto) {
+    const url = caminho(midia.url);
+    const emb = enderecoIncorporado(url);
+    if (emb) {
+        const f = document.createElement('iframe');
+        const e = typeof emb === 'string' ? { src: emb } : emb;
+        f.src = e.src;
+        f.title = titulo || 'Player';
+        f.loading = 'lazy';
+        f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+        f.allowFullscreen = true;
+        f.className = e.altura ? 'player-audio' : 'player-video';
+        if (e.altura) f.style.height = e.altura + 'px';
+        return f;
+    }
+    if (/\.(mp3|m4a|aac|ogg|oga|wav|opus)(\?|$)/i.test(url) || (midia.tipo === 'audio' && !externo(url))) {
+        const a = document.createElement('audio');
+        a.controls = true;
+        a.preload = compacto ? 'none' : 'metadata';
+        a.src = url;
+        a.className = 'player-audio';
+        return a;
+    }
+    if (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(url) || (midia.tipo === 'video' && !externo(url))) {
+        const v = document.createElement('video');
+        v.controls = true;
+        v.preload = 'metadata';
+        v.src = url;
+        v.className = 'player-video';
+        return v;
+    }
+    // Link de outro serviço: abre numa nova aba.
+    const a = elemento('a', 'btn-outline link-midia', midia.tipo === 'video' ? 'Assistir ↗' : 'Ouvir ↗');
+    definirLink(a, url);
+    return a;
+}
+
+const modalMidia = document.getElementById('modalMidia');
+function abrirMidia(midia, titulo) {
+    if (!modalMidia) return;
+    modalMidia.querySelector('h2').textContent = titulo || '';
+    modalMidia.querySelector('.midia-corpo').replaceChildren(tocador(midia, titulo));
+    modalMidia.hidden = false;
+    modalMidia.querySelector('.modal-fechar').focus();
+}
+function fecharMidia() {
+    if (!modalMidia || modalMidia.hidden) return;
+    modalMidia.hidden = true;
+    modalMidia.querySelector('.midia-corpo').replaceChildren(); // para o vídeo ou áudio
+}
+if (modalMidia) {
+    modalMidia.querySelector('.modal-fechar').addEventListener('click', fecharMidia);
+    modalMidia.addEventListener('click', e => { if (e.target === modalMidia) fecharMidia(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMidia(); });
+}
+
+// ===== Slider da capa =====
+function iniciarSlider() {
+    const slider = document.querySelector('.slider');
+    if (!slider) return;
     const dots = document.createElement('div');
     dots.className = 'slider-dots';
     slider.appendChild(dots);
@@ -48,23 +337,26 @@ if (slider) {
 
     function mostrar(n) {
         const lista = slides();
+        if (!lista.length) return;
         atual = (n + lista.length) % lista.length;
         lista.forEach((s, i) => s.classList.toggle('active', i === atual));
         dots.querySelectorAll('button').forEach((d, i) => d.classList.toggle('active', i === atual));
     }
 
-    slides().forEach((_, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', 'Ir para o slide ' + (i + 1));
-        b.addEventListener('click', () => { mostrar(i); reiniciar(); });
-        dots.appendChild(b);
-    });
+    if (slides().length > 1) {
+        slides().forEach((_, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Ir para o slide ' + (i + 1));
+            b.addEventListener('click', () => { mostrar(i); reiniciar(); });
+            dots.appendChild(b);
+        });
+    }
 
     const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function reiniciar() {
         clearInterval(timer);
-        if (!reduzido) timer = setInterval(() => mostrar(atual + 1), 5000);
+        if (!reduzido && slides().length > 1) timer = setInterval(() => mostrar(atual + 1), 5000);
     }
 
     slider.addEventListener('mouseenter', () => clearInterval(timer));
@@ -72,6 +364,12 @@ if (slider) {
     mostrar(0);
     reiniciar();
 }
+
+// Carrega todas as seções; uma seção que falhar mantém o texto do HTML.
+const SECOES = { inicio: montarCapa, destaques: montarDestaques, sobre: montarSobre, labcast: montarLabcast, rodape: montarRodape };
+Promise.all(Object.entries(SECOES).map(([nome, montar]) =>
+    lerConteudo(nome).then(montar).catch(err => console.warn('Conteúdo não carregado:', nome, err))
+)).then(iniciarSlider);
 
 // ===== Envio de formulários =====
 // Endereço do Apps Script que grava os cadastros na planilha "Cadastros Apoteose".
@@ -147,10 +445,10 @@ if (modal && formMembro) {
     });
 }
 
-// ===== Próximos eventos lidos da planilha do Google =====
+// ===== Próximos eventos: painel + planilha do Google =====
 // Cole aqui o link da planilha publicada como CSV
 // (Arquivo > Compartilhar > Publicar na Web > aba Eventos > CSV).
-// Enquanto estiver vazio, o site mostra os eventos escritos no HTML.
+// Os eventos cadastrados no painel (/admin) aparecem junto com os da planilha.
 const PLANILHA_EVENTOS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQBaLCDfuWVQ0e1w3e2-V-8R5tPCk4FW1bn-cSkoSdYAlW6JUZSNoJH7jeojonRnVTsZjac9Gsvd-1w/pub?gid=835919397&single=true&output=csv';
 
 function lerCSV(texto) {
@@ -175,20 +473,34 @@ function lerCSV(texto) {
 
 const MESES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 
+function lerData(texto) {
+    const m = (texto || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null;
+}
+
+function limparEvento(e) {
+    const pega = k => String(e[k] || '').trim();
+    return { quando: lerData(e.data), tipo: pega('tipo'), titulo: pega('titulo'), local: pega('local'), horario: pega('horario'), link: pega('link') };
+}
+
 function eventosDaPlanilha(texto) {
     const [cab, ...linhas] = lerCSV(texto.trim());
-    const col = nome => cab.findIndex(c => c.trim().toLowerCase() === nome);
-    const idx = { data: col('data'), tipo: col('tipo'), titulo: col('titulo'), local: col('local'), horario: col('horario'), link: col('link') };
+    const nomes = cab.map(c => c.trim().toLowerCase());
+    return linhas.map(l => limparEvento(Object.fromEntries(nomes.map((n, i) => [n, l[i]]))));
+}
+
+// Junta os eventos do painel e da planilha, sem repetir, e fica com os 3 próximos.
+function proximosEventos(lista) {
     const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-    return linhas
-        .map(l => {
-            const m = (l[idx.data] || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-            if (!m) return null;
-            const quando = new Date(+m[3], +m[2] - 1, +m[1]);
-            const pega = k => (idx[k] >= 0 ? (l[idx[k]] || '').trim() : '');
-            return { quando, tipo: pega('tipo'), titulo: pega('titulo'), local: pega('local'), horario: pega('horario'), link: pega('link') };
+    const vistos = new Set();
+    return lista
+        .filter(e => e.quando && e.titulo && e.quando >= hoje)
+        .filter(e => {
+            const chave = e.quando.getTime() + '|' + e.titulo.toLowerCase();
+            if (vistos.has(chave)) return false;
+            vistos.add(chave);
+            return true;
         })
-        .filter(e => e && e.titulo && e.quando >= hoje)
         .sort((a, b) => a.quando - b.quando)
         .slice(0, 3);
 }
@@ -223,18 +535,28 @@ function montarEvento(e) {
 }
 
 const listaEventos = document.querySelector('.lista-eventos');
-if (PLANILHA_EVENTOS && listaEventos) {
-    fetch(PLANILHA_EVENTOS)
-        .then(r => { if (!r.ok) throw new Error(); return r.text(); })
-        .then(texto => {
-            const eventos = eventosDaPlanilha(texto);
-            listaEventos.replaceChildren(...eventos.map(montarEvento));
-            if (!eventos.length) {
-                const p = document.createElement('p');
-                p.className = 'sem-eventos';
-                p.textContent = 'Novos eventos serão anunciados em breve.';
-                listaEventos.append(p);
-            }
-        })
-        .catch(() => { /* mantém os eventos do HTML */ });
+if (listaEventos) {
+    const doPainel = lerConteudo('eventos').then(c => {
+        const titulo = document.querySelector('.eventos-header h2');
+        if (titulo && c.titulo) titulo.textContent = c.titulo;
+        return (c.eventos || []).map(limparEvento);
+    });
+    const daPlanilha = PLANILHA_EVENTOS
+        ? fetch(PLANILHA_EVENTOS)
+            .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+            .then(eventosDaPlanilha)
+        : Promise.reject(new Error('sem planilha'));
+
+    Promise.allSettled([doPainel, daPlanilha]).then(resultados => {
+        const ok = resultados.filter(r => r.status === 'fulfilled');
+        if (!ok.length) return; // nada carregou: mantém os eventos do HTML
+        const eventos = proximosEventos(ok.flatMap(r => r.value));
+        listaEventos.replaceChildren(...eventos.map(montarEvento));
+        if (!eventos.length) {
+            const p = document.createElement('p');
+            p.className = 'sem-eventos';
+            p.textContent = 'Novos eventos serão anunciados em breve.';
+            listaEventos.append(p);
+        }
+    });
 }

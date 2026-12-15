@@ -1,0 +1,45 @@
+{
+  "titulo": "Em Destaque",
+  "itens": [
+    {
+      "tipo": "Artigo",
+      "titulo": "A Representatividade Negra no Carnaval",
+      "resumo": "Como corpos, saberes e memórias negras moldaram as escolas de samba desde os primeiros desfiles.",
+      "imagem": "/img/foto-salgueiro-1954.jpg",
+      "descricao_imagem": "Ala de baianas em desfile de carnaval dos anos 1950",
+      "link": "",
+      "video": "",
+      "audio": ""
+    },
+    {
+      "tipo": "Infográfico",
+      "titulo": "Quem faz o Carnaval acontecer?",
+      "resumo": "",
+      "imagem": "/img/foto-barracao.jpg",
+      "descricao_imagem": "Barracão de escola de samba com fantasias em produção",
+      "link": "",
+      "video": "",
+      "audio": ""
+    },
+    {
+      "tipo": "Labcast",
+      "titulo": "Carnaval e Juventude",
+      "resumo": "",
+      "imagem": "/img/foto-bateria.jpg",
+      "descricao_imagem": "Público em festival de samba e bateria",
+      "link": "",
+      "video": "",
+      "audio": ""
+    },
+    {
+      "tipo": "Vídeo",
+      "titulo": "Bastidores do Desfile",
+      "resumo": "",
+      "imagem": "/img/foto-arco-sambodromo.jpg",
+      "descricao_imagem": "Sambódromo e arco da Apoteose durante a montagem",
+      "link": "",
+      "video": "",
+      "audio": ""
+    }
+  ]
+}

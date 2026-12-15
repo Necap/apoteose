@@ -1,0 +1,33 @@
+{
+  "chamada": "Núcleo de Estudos do Carnaval e suas Perspectivas",
+  "titulo": "Pesquisa.\nCultura.\n*Futuro do Carnaval.*",
+  "texto": "Um espaço de análise, educação e conexão entre o Carnaval e a sociedade.",
+  "botao1_texto": "Conheça o Lab",
+  "botao1_link": "#sobre",
+  "botao2_texto": "Nossas Pesquisas",
+  "botao2_link": "#pesquisa",
+  "fotos": [
+    {
+      "imagem": "/img/foto-alegoria-portela.jpg",
+      "descricao": "Carro alegórico com escultura de águia no desfile da Sapucaí"
+    },
+    {
+      "imagem": "/img/foto-ala-desfile.jpg",
+      "descricao": "Ala de componentes com fantasias verdes e douradas no desfile de 2006"
+    },
+    {
+      "imagem": "/img/foto-desfile-sambodromo.jpg",
+      "descricao": "Desfile de escola de samba no Sambódromo"
+    }
+  ],
+  "faixa": [
+    "Pesquisa",
+    "Memória",
+    "Samba",
+    "Território",
+    "Juventude",
+    "Negritude",
+    "Festa",
+    "Educação"
+  ]
+}
