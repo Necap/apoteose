@@ -197,7 +197,8 @@ function montarLabcast(c) {
     definirLink(botao, c.botao_link || '#');
     if (c.imagem) q('.podcast-imagem').replaceChildren(imagem(c.imagem, 'Imagem do Labcast'));
 
-    const episodios = (c.episodios || []).filter(e => e.titulo && e.audio);
+    // Ignora endereços do próprio painel colados por engano no campo Áudio.
+    const episodios = (c.episodios || []).filter(e => e.titulo && e.audio && !/\/admin\/?(#|$)/.test(e.audio));
     q('.episodios')?.remove();
     if (!episodios.length) return;
     const lista = elemento('ol', 'episodios');
@@ -209,6 +210,19 @@ function montarLabcast(c) {
         lista.append(li);
     });
     botao.before(lista);
+
+    // Sem link próprio, o botão "Ouvir agora" toca o episódio mais recente.
+    if (!c.botao_link) {
+        const primeiro = lista.querySelector('audio');
+        if (primeiro) {
+            botao.href = '#labcast';
+            botao.addEventListener('click', e => {
+                e.preventDefault();
+                lista.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                primeiro.play().catch(() => {});
+            });
+        }
+    }
 }
 
 // ----- Newsletter e rodapé -----
