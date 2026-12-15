@@ -130,6 +130,7 @@ singletons:
         label_singular: evento
         widget: list
         summary: "{{data}} · {{titulo}}"
+        required: false
         hint: "O site mostra os 3 próximos eventos em ordem de data e esconde os que já passaram. Eventos da planilha do Google continuam aparecendo junto."
         fields:
           - { name: data, label: Data, widget: datetime, type: date, format: DD/MM/YYYY }
