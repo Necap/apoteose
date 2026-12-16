@@ -24,7 +24,10 @@
                 if (!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(url)) return;
                 const a = document.createElement('a');
                 a.id = 'ver-membros';
-                a.href = url;
+                // Abre sempre em modo de leitura: troca /edit (e o que vier depois) por /preview.
+                const m = url.match(/^https:\/\/docs\.google\.com\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]+)/);
+                const gid = (url.match(/[#?&]gid=(\d+)/) || [])[1];
+                a.href = m ? 'https://docs.google.com/spreadsheets/d/' + m[1] + '/preview' + (gid ? '?gid=' + gid : '') : url;
                 a.target = '_blank';
                 a.rel = 'noopener';
                 a.textContent = 'Ver membros ↗';
