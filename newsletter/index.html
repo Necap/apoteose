@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Newsletter | Apoteose</title>
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <style>
+        body { margin: 0; background: #EFEAE1; font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; color: #16131A; }
+        .barra { position: sticky; top: 0; z-index: 2; background: #1B2350; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+        .barra h1 { font-size: 16px; margin: 0 auto 0 0; }
+        .barra button, .barra a { font: 600 14px/1 inherit; font-family: inherit; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; text-decoration: none; }
+        .copiar { background: #157A4A; color: #fff; }
+        .secundario { background: #fff; color: #1B2350; }
+        .aviso { max-width: 640px; margin: 18px auto 0; padding: 0 16px; font-size: 14px; color: #4a4552; }
+        .aviso b { color: #16131A; }
+        .status { margin: 0; font-size: 14px; color: #E2A72E; width: 100%; }
+        .status:empty { display: none; }
+        .assunto { max-width: 640px; margin: 14px auto 0; padding: 0 16px; font-size: 14px; }
+        .assunto span { color: #4a4552; }
+        #email { max-width: 640px; margin: 14px auto 40px; padding: 0 16px; }
+    </style>
+</head>
+<body>
+    <div class="barra">
+        <h1>Newsletter do Apoteose</h1>
+        <button type="button" class="secundario" id="copiarAssunto">Copiar assunto</button>
+        <button type="button" class="copiar" id="copiarEmail">Copiar e-mail</button>
+        <p class="status" id="status" aria-live="polite"></p>
+    </div>
+    <p class="aviso">Este é o e-mail montado com o que está no painel, em <b>Newsletter (modelo do e-mail)</b>. Para mudar o texto, edite lá e recarregue esta página. Depois, clique em <b>Copiar e-mail</b> e cole num e-mail novo do Gmail, do Brevo ou do Mailchimp.</p>
+    <p class="assunto"><span>Assunto:</span> <b id="assunto">…</b></p>
+    <div id="email">Carregando…</div>
+
+    <script>
+    // Monta a newsletter com os campos do painel (conteudo/newsletter.json)
+    // e puxa sozinha os próximos eventos e o episódio mais novo do Labcast.
+    const SITE = 'https://necap.github.io/apoteose/';
+    const COR = { verde: '#157A4A', ouro: '#E2A72E', noite: '#1B2350', papel: '#FBF8F3', tinta: '#16131A', cinza: '#6b6672' };
+    const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+    const ler = arq => fetch('../conteudo/' + arq, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const paragrafos = t => esc(t).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+        .map(p => `<p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:${COR.tinta}">${p.replace(/\n/g, '<br>')}</p>`).join('');
+    // Endereços do site viram completos, para funcionar dentro do e-mail.
+    const absoluto = u => !u ? '' : /^https?:\/\//.test(u) ? u : SITE + String(u).replace(/^\//, '');
+    const paraData = d => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? new Date(+m[3], m[2] - 1, +m[1]) : null; };
+    const botao = (texto, link) => `<a href="${esc(absoluto(link))}" style="display:inline-block;background:${COR.verde};color:#ffffff;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:15px">${esc(texto)}</a>`;
+    const titulo = t => `<h2 style="margin:0 0 12px;font-family:Georgia,serif;font-size:22px;color:${COR.noite}">${esc(t)}</h2>`;
+    const bloco = conteudo => `<tr><td style="padding:24px 32px;border-top:1px solid #eee4d3">${conteudo}</td></tr>`;
+
+    function secaoEventos(ev) {
+        const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+        const lista = (ev.eventos || []).map(e => ({ ...e, quando: paraData(e.data) }))
+            .filter(e => e.titulo && e.quando && e.quando >= hoje)
+            .sort((a, b) => a.quando - b.quando).slice(0, 4);
+        if (!lista.length) return '';
+        const linhas = lista.map(e => `
+            <tr>
+              <td style="width:62px;padding:8px 12px 8px 0;vertical-align:top">
+                <div style="background:${COR.noite};color:#fff;border-radius:10px;text-align:center;padding:6px 0;font-weight:bold">
+                  <div style="font-size:20px;line-height:1.1">${String(e.quando.getDate()).padStart(2, '0')}</div>
+                  <div style="font-size:11px;text-transform:uppercase;color:${COR.ouro}">${MESES[e.quando.getMonth()]}</div>
+                </div>
+              </td>
+              <td style="padding:8px 0;vertical-align:top;font-size:15px;line-height:1.45;color:${COR.tinta}">
+                <div style="font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:${COR.verde};font-weight:bold">${esc(e.tipo)}</div>
+                <div style="font-weight:bold">${e.link ? `<a href="${esc(absoluto(e.link))}" style="color:${COR.tinta}">${esc(e.titulo)}</a>` : esc(e.titulo)}</div>
+                <div style="color:${COR.cinza};font-size:14px">${esc([e.local, e.horario].filter(Boolean).join(' · '))}</div>
+              </td>
+            </tr>`).join('');
+        return bloco(titulo('Próximos eventos') + `<table role="presentation" cellpadding="0" cellspacing="0" width="100%">${linhas}</table>`
+            + `<p style="margin:14px 0 0">${botao('Ver a agenda', SITE + '#eventos')}</p>`);
+    }
+
+    function secaoLabcast(lc) {
+        const ep = (lc.episodios || []).filter(e => e.titulo && e.audio && !/\/admin\/?(#|$)/.test(e.audio))
+            .map((e, i) => ({ ...e, quando: paraData(e.data), i }))
+            .sort((a, b) => (a.quando && b.quando) ? b.quando - a.quando : a.i - b.i)[0];
+        if (!ep) return '';
+        return bloco(`<div style="font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:${COR.verde};font-weight:bold;margin-bottom:6px">Labcast · episódio novo</div>`
+            + titulo(ep.titulo) + paragrafos(ep.descricao) + `<p style="margin:4px 0 0">${botao('Ouvir o episódio', SITE + '#labcast')}</p>`);
+    }
+
+    function montar(n, ev, lc) {
+        let corpo = '';
+        corpo += `<tr><td style="background:${COR.noite};padding:26px 32px;text-align:left">
+              <img src="${SITE}img/favicon.png" alt="" width="48" height="48" style="display:block;margin-bottom:10px">
+              <div style="font-family:Georgia,serif;font-size:28px;color:#ffffff;font-weight:bold">Apoteose</div>
+              <div style="font-size:13px;color:#d9d6e6">Núcleo de Estudos do Carnaval e suas Perspectivas</div>
+              ${n.edicao ? `<div style="margin-top:12px;display:inline-block;background:${COR.ouro};color:${COR.noite};border-radius:999px;padding:4px 12px;font-size:12px;font-weight:bold;text-transform:uppercase">${esc(n.edicao)}</div>` : ''}
+            </td></tr>`;
+        if (n.abertura) corpo += `<tr><td style="padding:28px 32px 10px">${paragrafos(n.abertura)}</td></tr>`;
+        if (n.destaque_titulo) {
+            const img = n.destaque_imagem ? `<img src="${esc(absoluto(n.destaque_imagem))}" alt="" width="536" style="display:block;width:100%;max-width:536px;height:auto;border-radius:12px;margin-bottom:16px">` : '';
+            corpo += bloco(`<div style="font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:${COR.verde};font-weight:bold;margin-bottom:6px">Em destaque</div>`
+                + img + titulo(n.destaque_titulo) + paragrafos(n.destaque_texto)
+                + (n.destaque_link ? `<p style="margin:4px 0 0">${botao(n.destaque_botao || 'Ler no site', n.destaque_link)}</p>` : ''));
+        }
+        if (n.mostrar_eventos !== false) corpo += secaoEventos(ev);
+        if (n.mostrar_labcast !== false) corpo += secaoLabcast(lc);
+        if (n.texto_livre) corpo += bloco(paragrafos(n.texto_livre));
+        if (n.assinatura) corpo += `<tr><td style="padding:20px 32px 28px;border-top:1px solid #eee4d3">${paragrafos(n.assinatura)}</td></tr>`;
+        corpo += `<tr><td style="background:${COR.papel};padding:18px 32px;font-size:12px;line-height:1.5;color:${COR.cinza}">
+              Você recebe este e-mail porque se inscreveu no site do Apoteose.
+              <a href="${SITE}" style="color:${COR.cinza}">necap.github.io/apoteose</a> · nucleoapoteose@gmail.com
+            </td></tr>`;
+        return `<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">${corpo}</table>`;
+    }
+
+    const status = document.getElementById('status');
+    const avisar = t => { status.textContent = t; setTimeout(() => { if (status.textContent === t) status.textContent = ''; }, 4000); };
+
+    Promise.all([ler('newsletter.json'), ler('eventos.json'), ler('labcast.json')]).then(([n, ev, lc]) => {
+        const html = montar(n, ev, lc);
+        document.getElementById('email').innerHTML = html;
+        document.getElementById('assunto').textContent = n.assunto || '(sem assunto)';
+        document.title = (n.assunto || 'Newsletter') + ' | Apoteose';
+
+        document.getElementById('copiarAssunto').addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(n.assunto || ''); avisar('Assunto copiado.'); }
+            catch { avisar('Não deu para copiar. Selecione o assunto e use Ctrl+C.'); }
+        });
+        document.getElementById('copiarEmail').addEventListener('click', async () => {
+            try {
+                // Copia com a formatação, para colar pronto no Gmail, Brevo ou Mailchimp.
+                await navigator.clipboard.write([new ClipboardItem({
+                    'text/html': new Blob([html], { type: 'text/html' }),
+                    'text/plain': new Blob([document.getElementById('email').innerText], { type: 'text/plain' })
+                })]);
+                avisar('E-mail copiado! Agora cole (Ctrl+V) num e-mail novo.');
+            } catch {
+                // Plano B: seleciona o e-mail para a pessoa copiar com Ctrl+C.
+                const r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+                const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+                avisar('O e-mail está selecionado. Use Ctrl+C para copiar.');
+            }
+        });
+    });
+    </script>
+</body>
+</html>

@@ -117,3 +117,10 @@ Os passos abaixo servem para refazer a configuração, se um dia for preciso.
 
 O plano gratuito da Cloudflare atende com folga o uso do painel.
 Instruções originais: https://github.com/sveltia/sveltia-cms-auth
+
+## Newsletter
+
+1. No painel, abra **Newsletter (modelo do e-mail)** e preencha assunto, edição, abertura, destaque, texto livre e assinatura. Clique em **Save**.
+2. Os próximos eventos e o episódio mais novo do Labcast entram sozinhos. Para tirar uma dessas partes, desligue a chave correspondente.
+3. Clique no botão azul **Ver newsletter**, no canto de baixo do painel (ou abra `necap.github.io/apoteose/newsletter/`). Espere cerca de 1 minuto depois de salvar e recarregue a página.
+4. Clique em **Copiar assunto** e **Copiar e-mail** e cole num e-mail novo do Gmail, do Brevo ou do Mailchimp.

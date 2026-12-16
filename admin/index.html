@@ -15,7 +15,11 @@
             padding: 10px 16px; border-radius: 999px; background: #157A4A; color: #fff; font: 600 14px/1 system-ui, sans-serif;
             text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
         #ver-membros:hover { background: #0f5e39; }
+        #montar-newsletter { position: fixed; left: 16px; bottom: 64px; z-index: 9999; padding: 10px 16px; border-radius: 999px;
+            background: #1B2350; color: #fff; font: 600 14px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+        #montar-newsletter:hover { background: #11173a; }
     </style>
+    <a id="montar-newsletter" href="../newsletter/" target="_blank" rel="noopener">Ver newsletter ↗</a>
     <script>
         fetch('../conteudo/membros.json', { cache: 'no-cache' })
             .then(r => r.ok ? r.json() : {})
