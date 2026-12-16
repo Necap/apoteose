@@ -206,29 +206,55 @@ function montarLabcast(c) {
     if (c.imagem) q('.podcast-imagem').replaceChildren(imagem(c.imagem, 'Imagem do Labcast'));
 
     // Ignora endereços do próprio painel colados por engano no campo Áudio.
-    const episodios = (c.episodios || []).filter(e => e.titulo && e.audio && !/\/admin\/?(#|$)/.test(e.audio));
+    const paraData = d => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? new Date(+m[3], m[2] - 1, +m[1]) : null; };
+    const episodios = (c.episodios || [])
+        .filter(e => e.titulo && e.audio && !/\/admin\/?(#|$)/.test(e.audio))
+        .map((e, i) => ({ ...e, quando: paraData(e.data), ordem: i }))
+        // Com data, o mais novo vem primeiro. Sem data, vale a ordem da lista do painel.
+        .sort((x, y) => (x.quando && y.quando) ? y.quando - x.quando : x.ordem - y.ordem);
     q('.episodios')?.remove();
+    q('.episodios-mais')?.remove();
     if (!episodios.length) return;
+    const VISIVEIS = 3;
     const lista = elemento('ol', 'episodios');
-    episodios.forEach(ep => {
+    episodios.forEach((ep, i) => {
         const li = elemento('li', 'episodio');
+        if (i >= VISIVEIS) li.hidden = true;
         li.append(elemento('h3', '', ep.titulo));
-        const duracao = elemento('span', 'episodio-duracao');
-        li.append(duracao);
+        const info = elemento('span', 'episodio-duracao');
+        const partes = [];
+        if (ep.quando) partes.push(ep.quando.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', ''));
+        info.textContent = partes.join(' · ');
+        li.append(info);
         if (ep.descricao) li.append(elemento('p', '', ep.descricao));
         const player = tocador({ tipo: 'audio', url: ep.audio }, ep.titulo, true);
-        // Mostra a duração do episódio (ex.: "19 min") assim que o navegador lê o arquivo.
         if (player.tagName === 'AUDIO') {
+            // Mostra a duração (ex.: "19 min") assim que o navegador lê o arquivo.
             player.addEventListener('loadedmetadata', () => {
-                const s = player.duration;
-                if (!isFinite(s) || s <= 0) return;
-                duracao.textContent = s < 60 ? Math.round(s) + ' s' : Math.round(s / 60) + ' min';
+                const seg = player.duration;
+                if (!isFinite(seg) || seg <= 0) return;
+                partes.push(seg < 60 ? Math.round(seg) + ' s' : Math.round(seg / 60) + ' min');
+                info.textContent = partes.join(' · ');
+            });
+            // Um episódio por vez: ao dar play num, pausa os outros.
+            player.addEventListener('play', () => {
+                lista.querySelectorAll('audio').forEach(a => { if (a !== player) a.pause(); });
             });
         }
         li.append(player);
         lista.append(li);
     });
     botao.before(lista);
+
+    if (episodios.length > VISIVEIS) {
+        const mais = elemento('button', 'episodios-mais', 'Ver todos os episódios (' + episodios.length + ')');
+        mais.type = 'button';
+        mais.addEventListener('click', () => {
+            lista.querySelectorAll('.episodio[hidden]').forEach(li => { li.hidden = false; });
+            mais.remove();
+        });
+        lista.after(mais);
+    }
 
     // Sem link próprio, o botão "Ouvir agora" toca o episódio mais recente.
     if (!c.botao_link) {

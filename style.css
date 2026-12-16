@@ -678,3 +678,4 @@ footer li a:hover { color: #fff; }
 .episodio-duracao:empty { display: none; }
 .episodio p { font-size: .95rem; margin-bottom: 10px; max-width: none; }
 .episodio audio { height: 40px; }
+.episodios-mais { display: block; margin: -14px 0 30px; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--tinta); text-decoration: underline; cursor: pointer; }
