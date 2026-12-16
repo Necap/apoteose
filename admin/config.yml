@@ -18,7 +18,7 @@ backend:
 
 app_title: Painel do site Apoteose
 site_url: https://necap.github.io/apoteose/
-logo_url: https://necap.github.io/apoteose/img/logo.svg
+logo_url: https://necap.github.io/apoteose/img/logo-painel.svg
 
 # Fotos enviadas ficam na pasta img/. Áudios e vídeos ficam em midia/.
 media_folder: /img
