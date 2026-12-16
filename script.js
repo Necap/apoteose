@@ -459,11 +459,13 @@ if (modal && formMembro) {
     });
 }
 
-// ===== Próximos eventos: painel + planilha do Google =====
-// Cole aqui o link da planilha publicada como CSV
-// (Arquivo > Compartilhar > Publicar na Web > aba Eventos > CSV).
-// Os eventos cadastrados no painel (/admin) aparecem junto com os da planilha.
-const PLANILHA_EVENTOS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQBaLCDfuWVQ0e1w3e2-V-8R5tPCk4FW1bn-cSkoSdYAlW6JUZSNoJH7jeojonRnVTsZjac9Gsvd-1w/pub?gid=835919397&single=true&output=csv';
+// ===== Próximos eventos =====
+// Os eventos são cadastrados no painel (/admin), em conteudo/eventos.json.
+// A planilha do Google foi desligada em 16/12/2026. Para voltar a usá-la junto
+// com o painel, cole aqui o link CSV publicado (Arquivo > Compartilhar >
+// Publicar na Web > aba Eventos > CSV). Link antigo:
+// https://docs.google.com/spreadsheets/d/e/2PACX-1vQBaLCDfuWVQ0e1w3e2-V-8R5tPCk4FW1bn-cSkoSdYAlW6JUZSNoJH7jeojonRnVTsZjac9Gsvd-1w/pub?gid=835919397&single=true&output=csv
+const PLANILHA_EVENTOS = '';
 
 function lerCSV(texto) {
     const linhas = [];
