@@ -9,5 +9,28 @@
 <body>
     <!-- Painel de edição (Sveltia CMS). As configurações ficam em config.yml, nesta mesma pasta. -->
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <!-- Atalho "Ver membros": abre a planilha de cadastros. O link é editado no painel, em Atalho Ver membros. -->
+    <style>
+        #ver-membros { position: fixed; left: 16px; bottom: 16px; z-index: 9999; display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 16px; border-radius: 999px; background: #157A4A; color: #fff; font: 600 14px/1 system-ui, sans-serif;
+            text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+        #ver-membros:hover { background: #0f5e39; }
+    </style>
+    <script>
+        fetch('../conteudo/membros.json', { cache: 'no-cache' })
+            .then(r => r.ok ? r.json() : {})
+            .then(d => {
+                const url = (d && d.planilha || '').trim();
+                if (!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(url)) return;
+                const a = document.createElement('a');
+                a.id = 'ver-membros';
+                a.href = url;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                a.textContent = 'Ver membros ↗';
+                document.body.append(a);
+            })
+            .catch(() => {});
+    </script>
 </body>
 </html>
