@@ -222,4 +222,4 @@ singletons:
         widget: string
         required: false
         pattern: ['^https://docs\.google\.com/spreadsheets/', 'Cole o link de uma planilha Google (começa com https://docs.google.com/spreadsheets/).']
-        hint: "Abra a planilha Cadastros Apoteose no Google, copie o endereço da barra do navegador e cole aqui. Depois de salvar, o botão Ver membros aparece no canto de baixo do painel em cerca de 1 minuto. A planilha continua privada: só abre para quem tem acesso a ela no Google."
+        hint: "Abra a planilha Cadastros Apoteose no Google, copie o endereço da barra do navegador e cole aqui. Depois de salvar, o botão Ver membros aparece no canto de baixo do painel em cerca de 1 minuto. O botão abre a planilha sempre em modo de leitura (preview), mesmo que o link termine em /edit. A planilha continua privada: só abre para quem tem acesso a ela no Google."
