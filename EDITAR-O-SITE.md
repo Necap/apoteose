@@ -95,7 +95,7 @@ peça a quem administra o repositório, ou edite de novo o campo no painel.
 ## Para quem administra: como o botão "Entrar com GitHub" funciona
 
 Já configurado em 15/12/2026: autenticador no Cloudflare Workers
-(`https://sveltia-cms-auth.mirela-motta-paiva.workers.dev`, conta Cloudflare
+(`https://necap-apoteose.mirela-motta-paiva.workers.dev`, conta Cloudflare
 da Mirela) e GitHub App **Painel Apoteose NECAP** na organização Necap.
 Os passos abaixo servem para refazer a configuração, se um dia for preciso.
 

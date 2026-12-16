@@ -8,7 +8,7 @@ backend:
   branch: main
   # Login de um clique: autenticador gratuito (sveltia-cms-auth) no
   # Cloudflare Workers, ligado ao GitHub App "Painel Apoteose NECAP".
-  base_url: https://sveltia-cms-auth.mirela-motta-paiva.workers.dev
+  base_url: https://necap-apoteose.mirela-motta-paiva.workers.dev
   commit_messages:
     create: "Painel: cria {{collection}} “{{slug}}”"
     update: "Painel: atualiza {{collection}} “{{slug}}”"
