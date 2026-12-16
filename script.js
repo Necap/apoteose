@@ -125,6 +125,14 @@ function montarCapa(c) {
         }));
     }
 
+    // Itens do menu que podem ser escondidos pelo painel (Capa > Itens do menu).
+    if (c.menu) {
+        Object.entries(c.menu).forEach(([secao, mostrar]) => {
+            const li = document.querySelector('#menu a[href="#' + secao + '"]')?.parentElement;
+            if (li) li.hidden = mostrar === false;
+        });
+    }
+
     const palavras = (c.faixa || []).filter(Boolean);
     const trilho = document.querySelector('.faixa-trilho');
     if (trilho && palavras.length) {

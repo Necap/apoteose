@@ -29,5 +29,12 @@
     "Negritude",
     "Festa",
     "Educação"
-  ]
+  ],
+  "menu": {
+    "sobre": true,
+    "pesquisa": false,
+    "publicacoes": true,
+    "labcast": true,
+    "eventos": true
+  }
 }
