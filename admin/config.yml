@@ -65,6 +65,17 @@ singletons:
         label_singular: palavra
         widget: list
         field: { name: palavra, label: Palavra, widget: string }
+      - name: menu
+        label: Itens do menu no topo do site
+        widget: object
+        required: false
+        hint: "Desligue para esconder um item do menu. A seção continua no site."
+        fields:
+          - { name: sobre, label: Sobre, widget: boolean, default: true, required: false }
+          - { name: pesquisa, label: Pesquisa, widget: boolean, default: false, required: false }
+          - { name: publicacoes, label: Publicações, widget: boolean, default: true, required: false }
+          - { name: labcast, label: Labcast, widget: boolean, default: true, required: false }
+          - { name: eventos, label: Eventos, widget: boolean, default: true, required: false }
 
   - name: destaques
     label: Em destaque
