@@ -6,11 +6,9 @@ backend:
   name: github
   repo: necap/apoteose
   branch: main
-  # Para entrar com o botão "Entrar com GitHub", publique o autenticador
-  # gratuito (https://github.com/sveltia/sveltia-cms-auth) no Cloudflare
-  # Workers e cole o endereço dele abaixo, tirando o # do começo da linha.
-  # Enquanto isso, entre pelo botão "Entrar Usando Token de Acesso".
-  # base_url: https://sveltia-cms-auth.SEU-SUBDOMINIO.workers.dev
+  # Login de um clique: autenticador gratuito (sveltia-cms-auth) no
+  # Cloudflare Workers, ligado ao GitHub App "Painel Apoteose NECAP".
+  base_url: https://sveltia-cms-auth.mirela-motta-paiva.workers.dev
   commit_messages:
     create: "Painel: cria {{collection}} “{{slug}}”"
     update: "Painel: atualiza {{collection}} “{{slug}}”"
@@ -28,7 +26,7 @@ public_folder: /img
 media_libraries:
   default:
     config:
-      max_file_size: 26214400 # 25 MB
+      max_file_size: 10485760 # 10 MB
       slugify_filename: true
       transformations:
         raster_image:
@@ -97,7 +95,8 @@ singletons:
             accept: video/*
             media_folder: /midia
             public_folder: /midia
-            hint: "Cole o link do YouTube ou do Vimeo (recomendado) ou envie um vídeo curto de até 25 MB. O vídeo abre numa janela ao clicar no card."
+            media_libraries: { default: { config: { max_file_size: 10485760 } } } # 10 MB
+            hint: "Cole o link do YouTube ou do Vimeo (recomendado) ou envie um vídeo curto de até 10 MB. O vídeo abre numa janela ao clicar no card."
           - name: audio
             label: Áudio (opcional)
             widget: file
@@ -105,7 +104,8 @@ singletons:
             accept: audio/*
             media_folder: /midia
             public_folder: /midia
-            hint: "Envie um MP3 de até 25 MB ou cole um link do Spotify ou do SoundCloud. O áudio abre numa janela ao clicar no card."
+            media_libraries: { default: { config: { max_file_size: 10485760 } } } # 10 MB
+            hint: "Envie um MP3 de até 10 MB ou cole um link do Spotify ou do SoundCloud. O áudio abre numa janela ao clicar no card."
           - { name: link, label: Link (opcional), widget: string, required: false, hint: "Para onde o card leva quando não tem vídeo nem áudio, por exemplo o PDF do artigo ou uma matéria." }
 
   - name: sobre
@@ -168,7 +168,8 @@ singletons:
             accept: audio/*
             media_folder: /midia
             public_folder: /midia
-            hint: "Envie um MP3 de até 25 MB ou cole o link do episódio no Spotify, SoundCloud ou YouTube."
+            media_libraries: { default: { config: { max_file_size: 10485760 } } } # 10 MB
+            hint: "Envie um MP3 de até 10 MB ou cole o link do episódio no Spotify, SoundCloud ou YouTube. Arquivos maiores dão erro ao salvar: nesse caso, peça para reduzir o áudio ou publique fora e cole o link."
 
   - name: rodape
     label: Newsletter, contato e créditos

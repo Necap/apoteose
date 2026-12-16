@@ -16,14 +16,16 @@ no próprio repositório do GitHub.
 
 Abra **necap.github.io/apoteose/admin/**.
 
-- Se aparecer **Entrar com GitHub**, clique e autorize. Pronto.
-- Se aparecer só **Entrar Usando Token de Acesso**, é porque o login com um clique ainda
-  não foi ativado (veja "Para quem administra", no fim). Nesse caso:
+Clique em **Entrar com GitHub** (*Sign in with GitHub*, se o navegador
+estiver em inglês) e autorize o app **Painel Apoteose NECAP** na primeira vez.
+O navegador lembra o login.
+
+Se o login com GitHub falhar, há uma alternativa: **Entrar Usando Token de
+Acesso** (*Sign In Using Access Token*).
   1. Abra [github.com/settings/tokens/new](https://github.com/settings/tokens/new?scopes=repo&description=Painel%20Apoteose).
-  2. Em *Expiration*, escolha a validade (ex.: 90 dias), deixe marcado **repo**
-     e clique em **Generate token**.
+  2. Em *Expiration*, escolha a validade, deixe marcado **repo**
+     e clique em **Generate token**, no fim da página.
   3. Copie o código que começa com `ghp_` e cole no painel.
-  O navegador lembra o token; só é preciso repetir quando ele vencer.
   Não compartilhe esse código com ninguém.
 
 ## O que dá para editar
@@ -51,9 +53,9 @@ Clique em **Adicionar card**, escolha o tipo, escreva o título e envie a
 imagem de capa. Depois escolha o que acontece ao clicar no card:
 
 - **Vídeo:** cole o link do YouTube ou do Vimeo. O vídeo abre numa janela no
-  próprio site. Também dá para enviar um vídeo curto (até 25 MB), mas o
+  próprio site. Também dá para enviar um vídeo curto (até 10 MB), mas o
   YouTube é melhor para vídeos longos.
-- **Áudio:** envie um MP3 (até 25 MB) ou cole um link do Spotify ou do
+- **Áudio:** envie um MP3 (até 10 MB) ou cole um link do Spotify ou do
   SoundCloud. O áudio toca numa janela no próprio site.
 - **Link:** para artigos, PDFs e matérias. Abre em outra aba.
 
@@ -62,7 +64,10 @@ O primeiro card da lista aparece grande. Para mudar a ordem, use o botão
 
 ### Adicionar um episódio do Labcast
 Em **Labcast**, clique em **Adicionar episódio**. O novo entra no topo da
-lista. Envie o MP3 ou cole o link do Spotify, SoundCloud ou YouTube.
+lista. Envie o MP3 (até 10 MB) ou cole o link do Spotify, SoundCloud ou YouTube.
+Áudios do NotebookLM costumam passar desse tamanho e dão o erro
+"NetworkError" ao salvar. Nesse caso, converta para MP3 com qualidade menor
+(64 kbps, mono) ou publique o episódio fora do site e cole o link.
 
 ### Cadastrar um evento
 Em **Próximos eventos**, clique em **Adicionar evento** e preencha data,
@@ -87,9 +92,12 @@ peça a quem administra o repositório, ou edite de novo o campo no painel.
 
 ---
 
-## Para quem administra: ativar o botão "Entrar com GitHub" (grátis, uma vez)
+## Para quem administra: como o botão "Entrar com GitHub" funciona
 
-Sem isso, cada pessoa precisa criar um token de acesso. Com isso, basta um clique.
+Já configurado em 15/12/2026: autenticador no Cloudflare Workers
+(`https://sveltia-cms-auth.mirela-motta-paiva.workers.dev`, conta Cloudflare
+da Mirela) e GitHub App **Painel Apoteose NECAP** na organização Necap.
+Os passos abaixo servem para refazer a configuração, se um dia for preciso.
 
 1. Crie uma conta gratuita na [Cloudflare](https://dash.cloudflare.com/sign-up).
 2. Publique o autenticador pelo botão
@@ -104,8 +112,8 @@ Sem isso, cada pessoa precisa criar um token de acesso. Com isso, basta um cliqu
    adicione `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (marcado como secreto)
    e `ALLOWED_DOMAINS` = `necap.github.io` (e o domínio próprio, quando houver,
    separado por vírgula). Salve e publique.
-5. No arquivo `admin/config.yml`, tire o `#` da linha `base_url` e coloque o
-   endereço do passo 2.
+5. No arquivo `admin/config.yml`, coloque o endereço do passo 2 na linha
+   `base_url`.
 
 O plano gratuito da Cloudflare atende com folga o uso do painel.
 Instruções originais: https://github.com/sveltia/sveltia-cms-auth
