@@ -8,9 +8,51 @@
   "episodios": [
     {
       "titulo": "Carnaval como pensamento sobre o Brasil",
-      "data": "16/12/2026",
+      "data": "26/11/2026",
       "descricao": "Uma investigação profunda sobre como a memória negra, a juventude e a força do território transformam o Carnaval no coração cívico da nossa cultura.",
       "audio": "/midia/carnaval-como-pensamento-sobre-o-brasil.mp3"
+    },
+    {
+      "titulo": "O futuro do carnaval",
+      "data": "15/12/2026",
+      "descricao": "Que festa queremos para as próximas décadas? Uma conversa com convidados da nossa roda de conversa sobre os caminhos do carnaval.",
+      "audio": ""
+    },
+    {
+      "titulo": "Carnaval e mídia",
+      "data": "13/12/2026",
+      "descricao": "Da transmissão na TV às redes sociais: como as telas mudam o desfile, o público e a própria forma de fazer carnaval.",
+      "audio": ""
+    },
+    {
+      "titulo": "Mulheres no carnaval",
+      "data": "11/12/2026",
+      "descricao": "De baianas e porta-bandeiras a carnavalescas e mestras de bateria: quem são as mulheres que sustentam a festa.",
+      "audio": ""
+    },
+    {
+      "titulo": "Religiosidade e carnaval",
+      "data": "08/12/2026",
+      "descricao": "As matrizes afro-brasileiras na festa, entre a devoção e o espetáculo.",
+      "audio": ""
+    },
+    {
+      "titulo": "O samba-enredo como crônica",
+      "data": "06/12/2026",
+      "descricao": "Como as letras contam a história do Brasil, e quem decide o que é contado.",
+      "audio": ""
+    },
+    {
+      "titulo": "Carnaval de rua e cidade",
+      "data": "03/12/2026",
+      "descricao": "Blocos, ocupação do espaço público e os conflitos com o poder municipal.",
+      "audio": ""
+    },
+    {
+      "titulo": "Quem faz o carnaval",
+      "data": "01/12/2026",
+      "descricao": "O trabalho dos barracões, de costureiras, aderecistas e escultores, e o que muda quando a festa vira indústria.",
+      "audio": ""
     }
   ]
 }

@@ -208,7 +208,8 @@ function montarLabcast(c) {
     // Ignora endereços do próprio painel colados por engano no campo Áudio.
     const paraData = d => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? new Date(+m[3], m[2] - 1, +m[1]) : null; };
     const episodios = (c.episodios || [])
-        .filter(e => e.titulo && e.audio && !/\/admin\/?(#|$)/.test(e.audio))
+        .map(e => (e.audio && /\/admin\/?(#|$)/.test(e.audio)) ? { ...e, audio: '' } : e)
+        .filter(e => e.titulo)
         .map((e, i) => ({ ...e, quando: paraData(e.data), ordem: i }))
         // Com data, o mais novo vem primeiro. Sem data, vale a ordem da lista do painel.
         .sort((x, y) => (x.quando && y.quando) ? y.quando - x.quando : x.ordem - y.ordem);
@@ -227,6 +228,13 @@ function montarLabcast(c) {
         info.textContent = partes.join(' · ');
         li.append(info);
         if (ep.descricao) li.append(elemento('p', '', ep.descricao));
+        if (!ep.audio) {
+            // Episódio ainda sem áudio: mostra o aviso no lugar do tocador.
+            li.classList.add('episodio-em-breve');
+            li.append(elemento('span', 'episodio-aviso', 'Áudio em breve'));
+            lista.append(li);
+            return;
+        }
         const player = tocador({ tipo: 'audio', url: ep.audio }, ep.titulo, true);
         if (player.tagName === 'AUDIO') {
             // Mostra a duração (ex.: "19 min") assim que o navegador lê o arquivo.
@@ -256,14 +264,17 @@ function montarLabcast(c) {
         lista.after(mais);
     }
 
-    // Sem link próprio, o botão "Ouvir agora" toca o episódio mais recente.
+    // Sem link próprio, o botão "Ouvir agora" toca o episódio mais recente que tem áudio.
     if (!c.botao_link) {
         const primeiro = lista.querySelector('audio');
         if (primeiro) {
             botao.href = '#labcast';
             botao.addEventListener('click', e => {
                 e.preventDefault();
-                lista.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // O mais recente com áudio pode estar escondido em "Ver todos": mostra a lista toda.
+                const li = primeiro.closest('.episodio');
+                if (li.hidden) lista.parentElement.querySelector('.episodios-mais')?.click();
+                li.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 primeiro.play().catch(() => {});
             });
         }
