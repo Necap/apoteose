@@ -264,14 +264,17 @@ function montarLabcast(c) {
         lista.after(mais);
     }
 
-    // Sem link próprio, o botão "Ouvir agora" toca o episódio mais recente.
+    // Sem link próprio, o botão "Ouvir agora" toca o episódio mais recente que tem áudio.
     if (!c.botao_link) {
         const primeiro = lista.querySelector('audio');
         if (primeiro) {
             botao.href = '#labcast';
             botao.addEventListener('click', e => {
                 e.preventDefault();
-                lista.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // O mais recente com áudio pode estar escondido em "Ver todos": mostra a lista toda.
+                const li = primeiro.closest('.episodio');
+                if (li.hidden) lista.parentElement.querySelector('.episodios-mais')?.click();
+                li.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 primeiro.play().catch(() => {});
             });
         }
