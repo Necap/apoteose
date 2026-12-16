@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="198" fill="#111"/>
+  <g fill="#fff">
+    <!-- arco com pés abertos -->
+    <path d="M58 240 C96 160 140 96 200 96 C260 96 304 160 342 240 L326 240 C292 172 254 112 200 112 C146 112 108 172 74 240 Z"/>
+    <!-- pilar central em forma de chafariz -->
+    <path d="M150 128 C178 116 222 116 250 128 C224 132 208 150 205 196 L195 196 C192 150 176 132 150 128 Z"/>
+    <path d="M150 198 L250 198 L238 214 L162 214 Z"/>
+    <!-- base -->
+    <path d="M52 226 L348 226 L340 236 L60 236 Z"/>
+    <text x="200" y="288" text-anchor="middle" textLength="236" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="54">APOTEOSE</text>
+    <path d="M200 300 L205 305 L200 310 L195 305 Z"/>
+    <text x="200" y="334" text-anchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19">NÚCLEO DE ESTUDOS DO CARNAVAL</text>
+    <text x="200" y="358" text-anchor="middle" textLength="185" lengthAdjust="spacingAndGlyphs" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19">E SUAS PERSPECTIVAS</text>
+  </g>
+</svg>

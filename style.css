@@ -487,7 +487,7 @@ footer {
     border-top: 8px solid var(--magenta);
 }
 
-.footer-logo { width: 170px; height: 170px; filter: invert(1); }
+.footer-logo { width: 190px; height: 190px; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
 
 .footer-col h3 { font-size: 14px; font-weight: 700; color: var(--ouro); margin-bottom: 20px; }
 footer ul { list-style: none; }
