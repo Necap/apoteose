@@ -213,8 +213,19 @@ function montarLabcast(c) {
     episodios.forEach(ep => {
         const li = elemento('li', 'episodio');
         li.append(elemento('h3', '', ep.titulo));
+        const duracao = elemento('span', 'episodio-duracao');
+        li.append(duracao);
         if (ep.descricao) li.append(elemento('p', '', ep.descricao));
-        li.append(tocador({ tipo: 'audio', url: ep.audio }, ep.titulo, true));
+        const player = tocador({ tipo: 'audio', url: ep.audio }, ep.titulo, true);
+        // Mostra a duração do episódio (ex.: "19 min") assim que o navegador lê o arquivo.
+        if (player.tagName === 'AUDIO') {
+            player.addEventListener('loadedmetadata', () => {
+                const s = player.duration;
+                if (!isFinite(s) || s <= 0) return;
+                duracao.textContent = s < 60 ? Math.round(s) + ' s' : Math.round(s / 60) + ' min';
+            });
+        }
+        li.append(player);
         lista.append(li);
     });
     botao.before(lista);
@@ -307,7 +318,7 @@ function tocador(midia, titulo, compacto) {
     if (/\.(mp3|m4a|aac|ogg|oga|wav|opus)(\?|$)/i.test(url) || (midia.tipo === 'audio' && !externo(url))) {
         const a = document.createElement('audio');
         a.controls = true;
-        a.preload = compacto ? 'none' : 'metadata';
+        a.preload = 'metadata'; // carrega só a duração, para o tocador mostrar o tempo total
         a.src = url;
         a.className = 'player-audio';
         return a;
