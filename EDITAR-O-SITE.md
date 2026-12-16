@@ -37,7 +37,7 @@ No menu da esquerda há uma página para cada parte do site:
 | Capa (topo do site) | Título grande, frase, botões, fotos do fundo e palavras da faixa em movimento |
 | Em destaque | Os cards de artigos, vídeos, áudios e notícias |
 | Sobre | Título e texto da faixa azul |
-| Próximos eventos | A agenda (o site mostra os 3 próximos e esconde os que já passaram) |
+| Próximos eventos | A agenda (o site mostra todos os eventos futuros e esconde os que já passaram) |
 | Labcast (podcast) | Texto, botão, imagem e lista de episódios com player |
 | Newsletter, contato e créditos | Texto da newsletter, Instagram, e-mail e créditos das fotos |
 

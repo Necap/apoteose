@@ -505,7 +505,7 @@ function eventosDaPlanilha(texto) {
     return linhas.map(l => limparEvento(Object.fromEntries(nomes.map((n, i) => [n, l[i]]))));
 }
 
-// Junta os eventos do painel e da planilha, sem repetir, e fica com os 3 próximos.
+// Junta os eventos do painel e da planilha, sem repetir, e mostra todos os futuros.
 function proximosEventos(lista) {
     const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     const vistos = new Set();
@@ -517,8 +517,7 @@ function proximosEventos(lista) {
             vistos.add(chave);
             return true;
         })
-        .sort((a, b) => a.quando - b.quando)
-        .slice(0, 3);
+        .sort((a, b) => a.quando - b.quando);
 }
 
 function montarEvento(e) {
