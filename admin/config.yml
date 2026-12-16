@@ -211,3 +211,15 @@ singletons:
           - { name: autor, label: Autor ou fonte, widget: string }
           - { name: licenca, label: Licença, widget: string, required: false, hint: "Ex.: CC BY 4.0, Acervo do núcleo, Cedida pelo autor" }
           - { name: link, label: Link da fonte (opcional), widget: string, required: false }
+
+  - name: membros
+    label: Atalho Ver membros
+    icon: group
+    file: conteudo/membros.json
+    fields:
+      - name: planilha
+        label: Link da planilha de cadastros
+        widget: string
+        required: false
+        pattern: ['^https://docs\.google\.com/spreadsheets/', 'Cole o link de uma planilha Google (começa com https://docs.google.com/spreadsheets/).']
+        hint: "Abra a planilha Cadastros Apoteose no Google, copie o endereço da barra do navegador e cole aqui. Depois de salvar, o botão Ver membros aparece no canto de baixo do painel em cerca de 1 minuto. A planilha continua privada: só abre para quem tem acesso a ela no Google."
