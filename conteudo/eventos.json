@@ -2,19 +2,19 @@
   "titulo": "Próximos Eventos",
   "eventos": [
     {
-      "data": "18/12/2026",
-      "tipo": "Cine-debate",
-      "titulo": "Enredos que contam o Brasil: memória negra na avenida",
-      "local": "Online",
-      "horario": "19h",
-      "link": ""
-    },
-    {
       "data": "25/05/2027",
       "tipo": "Roda de conversa",
       "titulo": "O papel da escola de samba na transformação social",
       "local": "Online",
       "horario": "18h",
+      "link": ""
+    },
+    {
+      "data": "16/12/2026",
+      "tipo": "Cine-debate",
+      "titulo": "Enredos que contam o Brasil: memória negra na avenida",
+      "local": "Online",
+      "horario": "19h",
       "link": ""
     },
     {
