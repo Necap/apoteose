@@ -533,6 +533,9 @@ function montarEvento(e) {
     dia.textContent = String(e.quando.getDate()).padStart(2, '0');
     const mes = document.createElement('span'); mes.className = 'mes';
     mes.textContent = MESES[e.quando.getMonth()];
+    const ano = document.createElement('span'); ano.className = 'ano';
+    ano.textContent = e.quando.getFullYear();
+    mes.append(ano);
     data.append(dia, mes);
 
     const info = document.createElement('div');
