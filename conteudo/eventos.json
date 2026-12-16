@@ -16,6 +16,22 @@
       "local": "Online",
       "horario": "18h",
       "link": ""
+    },
+    {
+      "data": "04/03/2027",
+      "tipo": "Seminário",
+      "titulo": "Que carnaval queremos? Caminhos para a festa nas próximas décadas",
+      "local": "Online",
+      "horario": "19h",
+      "link": ""
+    },
+    {
+      "data": "22/04/2027",
+      "tipo": "Mesa-redonda",
+      "titulo": "Juventudes e o futuro do carnaval",
+      "local": "Online",
+      "horario": "18h",
+      "link": ""
     }
   ]
 }
