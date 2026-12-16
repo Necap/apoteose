@@ -116,7 +116,7 @@ singletons:
             media_folder: /midia
             public_folder: /midia
             media_libraries: { default: { config: { max_file_size: 10485760 } } } # 10 MB
-            hint: "Envie um MP3 de até 10 MB ou cole um link do Spotify ou do SoundCloud. O áudio abre numa janela ao clicar no card."
+            hint: "Deixe vazio se o áudio ainda não estiver pronto: o site mostra Áudio em breve. Envie um MP3 de até 10 MB ou cole um link do Spotify ou do SoundCloud. O áudio abre numa janela ao clicar no card."
           - { name: link, label: Link (opcional), widget: string, required: false, hint: "Para onde o card leva quando não tem vídeo nem áudio, por exemplo o PDF do artigo ou uma matéria." }
 
   - name: sobre
@@ -185,11 +185,12 @@ singletons:
           - name: audio
             label: Áudio
             widget: file
+            required: false
             accept: audio/*
             media_folder: /midia
             public_folder: /midia
             media_libraries: { default: { config: { max_file_size: 10485760 } } } # 10 MB
-            hint: "Envie um MP3 de até 10 MB ou cole o link do episódio no Spotify, SoundCloud ou YouTube. Arquivos maiores dão erro ao salvar: nesse caso, peça para reduzir o áudio ou publique fora e cole o link."
+            hint: "Deixe vazio se o áudio ainda não estiver pronto: o site mostra Áudio em breve. Envie um MP3 de até 10 MB ou cole o link do episódio no Spotify, SoundCloud ou YouTube. Arquivos maiores dão erro ao salvar: nesse caso, peça para reduzir o áudio ou publique fora e cole o link."
 
   - name: rodape
     label: Newsletter, contato e créditos
