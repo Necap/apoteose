@@ -674,5 +674,7 @@ footer li a:hover { color: #fff; }
 .episodios { list-style: none; margin: 0 0 30px; max-width: 560px; display: grid; gap: 18px; }
 .episodio { background: rgba(255, 255, 255, 0.45); border-radius: 10px; padding: 16px 18px; }
 .episodio h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+.episodio-duracao { display: block; font-size: .85rem; font-weight: 600; color: var(--cinza); margin-bottom: 6px; }
+.episodio-duracao:empty { display: none; }
 .episodio p { font-size: .95rem; margin-bottom: 10px; max-width: none; }
 .episodio audio { height: 40px; }
