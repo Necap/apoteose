@@ -131,7 +131,7 @@ singletons:
         widget: list
         summary: "{{data}} · {{titulo}}"
         required: false
-        hint: "O site mostra os 3 próximos eventos em ordem de data e esconde os que já passaram. Eventos da planilha do Google continuam aparecendo junto."
+        hint: "O site mostra os 3 próximos eventos em ordem de data e esconde os que já passaram."
         fields:
           - { name: data, label: Data, widget: datetime, type: date, format: DD/MM/YYYY }
           - { name: tipo, label: Tipo, widget: string, hint: "Ex.: Roda de conversa, Seminário, Lançamento" }

@@ -71,8 +71,8 @@ lista. Envie o MP3 (até 10 MB) ou cole o link do Spotify, SoundCloud ou YouTube
 
 ### Cadastrar um evento
 Em **Próximos eventos**, clique em **Adicionar evento** e preencha data,
-tipo, título, local e horário. Os eventos da planilha do Google continuam
-aparecendo junto, então a equipe pode usar os dois.
+tipo, título, local, horário e, se houver, o link de inscrição. Os eventos
+que já passaram somem do site sozinhos.
 
 ### Fotos
 - Prefira fotos na horizontal. O painel reduz e converte as fotos sozinho.
