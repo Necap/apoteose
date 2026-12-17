@@ -476,13 +476,28 @@ if (form) {
 
     form.addEventListener('submit', async e => {
         e.preventDefault();
+        const email = form.querySelector('input').value.trim();
+        const aceite = document.querySelector('.newsletter-consentimento input');
+        if (aceite && !aceite.checked) {
+            status.textContent = 'Marque a caixa de autorização para assinar.';
+            aceite.focus();
+            return;
+        }
         const dados = new FormData();
-        dados.append('email', form.querySelector('input').value.trim());
+        dados.append('email', email);
+        dados.append('consentimento', 'sim');
         status.textContent = 'Enviando...';
         try {
             await enviar('newsletter', dados);
-            status.textContent = 'Obrigado! Seu e-mail foi registrado.';
-            form.reset();
+            // Troca o formulário por uma confirmação com o e-mail informado.
+            const ok = elemento('div', 'newsletter-confirmacao');
+            ok.append(elemento('strong', '', 'Inscrição feita!'));
+            const p = elemento('p', '', 'Enviamos um e-mail de boas-vindas para ');
+            p.append(elemento('b', '', email), document.createTextNode('. Se não aparecer em alguns minutos, olhe a caixa de spam.'));
+            ok.append(p);
+            form.replaceWith(ok);
+            aceite?.closest('label')?.remove();
+            status.remove();
         } catch (err) {
             status.textContent = mensagemErro(err);
         }
@@ -504,9 +519,17 @@ if (modal && formMembro) {
     formMembro.addEventListener('submit', async e => {
         e.preventDefault();
         status.textContent = 'Enviando...';
+        const email = formMembro.elements.email.value.trim();
         try {
             await enviar('membro', new FormData(formMembro));
-            status.textContent = 'Inscrição enviada! Entraremos em contato.';
+            // Troca o formulário por uma confirmação, como na newsletter.
+            const ok = elemento('div', 'newsletter-confirmacao membro-confirmacao');
+            ok.append(elemento('strong', '', 'Inscrição recebida!'));
+            const p = elemento('p', '', 'Enviamos um e-mail de boas-vindas para ');
+            p.append(elemento('b', '', email), document.createTextNode('. A partir de agora você também recebe a newsletter do Apoteose. A equipe do núcleo entra em contato em breve.'));
+            ok.append(p);
+            formMembro.hidden = true;
+            formMembro.after(ok);
             formMembro.reset();
         } catch (err) {
             status.textContent = mensagemErro(err);

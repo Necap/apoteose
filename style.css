@@ -475,6 +475,14 @@ nav a:hover::after { width: 100%; }
     cursor: pointer;
 }
 
+.newsletter-consentimento { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; line-height: 1.45; max-width: 520px; cursor: pointer; }
+.newsletter-consentimento input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--magenta); flex-shrink: 0; }
+.newsletter-confirmacao { background: #fff; border: 2px solid var(--magenta); border-radius: 18px; padding: 20px 24px; max-width: 520px; }
+.newsletter-confirmacao strong { display: block; font-size: 1.15rem; color: var(--magenta); margin-bottom: 6px; }
+.newsletter-confirmacao p { font-size: 1rem; margin: 0; }
+.form-membro .membro-consentimento { display: flex; flex-direction: row; gap: 10px; align-items: flex-start; font-size: 13px; font-weight: 400; line-height: 1.45; cursor: pointer; }
+.form-membro .membro-consentimento input { width: 18px; height: 18px; margin-top: 1px; padding: 0; accent-color: var(--magenta); flex-shrink: 0; }
+.membro-confirmacao { margin-top: 8px; }
 .newsletter-ok, .form-status { font-size: 14px; margin-top: 12px; }
 
 /* ---------- Rodapé ---------- */
