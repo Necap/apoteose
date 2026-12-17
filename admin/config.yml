@@ -223,3 +223,21 @@ singletons:
         required: false
         pattern: ['^https://docs\.google\.com/spreadsheets/', 'Cole o link de uma planilha Google (começa com https://docs.google.com/spreadsheets/).']
         hint: "Abra a planilha Cadastros Apoteose no Google, copie o endereço da barra do navegador e cole aqui. Depois de salvar, o botão Ver membros aparece no canto de baixo do painel em cerca de 1 minuto. O botão abre a planilha sempre em modo de leitura (preview), mesmo que o link termine em /edit. A planilha continua privada: só abre para quem tem acesso a ela no Google."
+
+  - name: newsletter
+    label: Newsletter (modelo do e-mail)
+    icon: mail
+    file: conteudo/newsletter.json
+    fields:
+      - { name: assunto, label: Assunto do e-mail, widget: string, hint: "Aparece na caixa de entrada. Ex.: Novidades do Apoteose | março de 2027." }
+      - { name: edicao, label: Edição, widget: string, required: false, hint: "Aparece no topo do e-mail. Ex.: Março de 2027." }
+      - { name: abertura, label: Abertura, widget: text, hint: "Duas ou três frases para começar a conversa." }
+      - { name: destaque_titulo, label: "Destaque: título", widget: string, required: false, hint: "Uma publicação, pesquisa ou notícia em destaque. Deixe vazio para não mostrar." }
+      - { name: destaque_texto, label: "Destaque: texto", widget: text, required: false }
+      - { name: destaque_imagem, label: "Destaque: imagem", widget: image, required: false }
+      - { name: destaque_botao, label: "Destaque: texto do botão", widget: string, required: false, default: "Ler no site" }
+      - { name: destaque_link, label: "Destaque: link do botão", widget: string, required: false, hint: "Endereço completo, começando com https://" }
+      - { name: mostrar_eventos, label: Mostrar os próximos eventos, widget: boolean, default: true, hint: "Puxa sozinho os eventos cadastrados em Próximos eventos." }
+      - { name: mostrar_labcast, label: Mostrar o episódio mais recente do Labcast, widget: boolean, default: true, hint: "Puxa sozinho o episódio mais novo que já tem áudio." }
+      - { name: texto_livre, label: Texto livre, widget: text, required: false, hint: "Avisos, chamadas ou o que mais quiser. Fica antes da assinatura." }
+      - { name: assinatura, label: Assinatura, widget: text, default: "Até a próxima,\nEquipe Apoteose | NECAP" }
